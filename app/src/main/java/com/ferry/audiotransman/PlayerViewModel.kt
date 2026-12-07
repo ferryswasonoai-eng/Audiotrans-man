@@ -129,7 +129,7 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun setCatalogUrl(url: String) {
+    fun saveCatalogUrl(url: String) {
         val u = url.trim()
         if (u.isEmpty()) return
         store.catalogUrl = u

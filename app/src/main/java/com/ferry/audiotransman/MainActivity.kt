@@ -191,7 +191,7 @@ fun LibraryScreen(vm: PlayerViewModel, onOpen: (EpisodeInfo) -> Unit, onResume: 
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
                     )
-                    TextButton(onClick = { vm.setCatalogUrl(urlText) }) { Text("Simpan dan perbarui") }
+                    TextButton(onClick = { vm.saveCatalogUrl(urlText) }) { Text("Simpan dan perbarui") }
                 }
             }
         }
