@@ -1,0 +1,69 @@
+{
+ "version": 1,
+ "series": "Everyday English Talk",
+ "episodes": [
+  {
+   "id": "ep1",
+   "title": "Episode 1",
+   "subtitle": "Coffee shop, train station, office",
+   "duration": 1164,
+   "audio": "audio/ep1.mp3",
+   "transcript": "transcripts/ep1.json",
+   "sizeMb": 9.3
+  },
+  {
+   "id": "ep2",
+   "title": "Episode 2",
+   "subtitle": "Meeting, phone call, restaurant",
+   "duration": 1277,
+   "audio": "audio/ep2.mp3",
+   "transcript": "transcripts/ep2.json",
+   "sizeMb": 10.2
+  },
+  {
+   "id": "ep3",
+   "title": "Episode 3",
+   "subtitle": "Airport, hotel, directions",
+   "duration": 1155,
+   "audio": "audio/ep3.mp3",
+   "transcript": "transcripts/ep3.json",
+   "sizeMb": 9.2
+  },
+  {
+   "id": "ep4",
+   "title": "Episode 4",
+   "subtitle": "Presentation, weekend chat, shopping",
+   "duration": 1242,
+   "audio": "audio/ep4.mp3",
+   "transcript": "transcripts/ep4.json",
+   "sizeMb": 9.9
+  },
+  {
+   "id": "ep5",
+   "title": "Episode 5",
+   "subtitle": "Negotiation, pharmacy, appointment",
+   "duration": 1208,
+   "audio": "audio/ep5.mp3",
+   "transcript": "transcripts/ep5.json",
+   "sizeMb": 9.7
+  },
+  {
+   "id": "ep6",
+   "title": "Episode 6",
+   "subtitle": "Job interview, new neighbor, video call",
+   "duration": 1258,
+   "audio": "audio/ep6.mp3",
+   "transcript": "transcripts/ep6.json",
+   "sizeMb": 10.1
+  },
+  {
+   "id": "ep7",
+   "title": "Episode 7",
+   "subtitle": "Doctor, lost luggage, car trouble",
+   "duration": 1290,
+   "audio": "audio/ep7.mp3",
+   "transcript": "transcripts/ep7.json",
+   "sizeMb": 10.3
+  }
+ ]
+}

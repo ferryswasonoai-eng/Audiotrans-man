@@ -93,7 +93,7 @@ class Store(private val ctx: Context) {
 
     companion object {
         const val DEFAULT_CATALOG_URL =
-            "https://raw.githubusercontent.com/ferryswasonoai-eng/audiotrans-man/main/catalog/catalog.json"
+            "https://raw.githubusercontent.com/ferryswasonoai-eng/Audiotrans-man/main/catalog/catalog.json"
     }
 }
 
