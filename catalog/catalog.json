@@ -64,6 +64,24 @@
    "audio": "audio/ep7.mp3",
    "transcript": "transcripts/ep7.json",
    "sizeMb": 10.3
+  },
+  {
+   "id": "ep8",
+   "title": "Episode 8",
+   "subtitle": "Bank, hair salon, customer service",
+   "duration": 1192,
+   "audio": "audio/ep8.mp3",
+   "transcript": "transcripts/ep8.json",
+   "sizeMb": 9.5
+  },
+  {
+   "id": "ep9",
+   "title": "Episode 9",
+   "subtitle": "Apartment, party small talk, making plans",
+   "duration": 1159,
+   "audio": "audio/ep9.mp3",
+   "transcript": "transcripts/ep9.json",
+   "sizeMb": 9.3
   }
  ]
 }
