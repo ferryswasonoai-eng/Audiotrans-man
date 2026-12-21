@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -33,3 +33,14 @@ jobs:
         with:
           name: ZiaEnglishCourse-debug
           path: zia-english-course/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish release "zia-latest"
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk ZiaEnglishCourse.apk
+          gh release delete zia-latest --yes --cleanup-tag || true
+          gh release create zia-latest ZiaEnglishCourse.apk \
+            --title "Zia English Course (latest)" \
+            --notes "Debug APK built from commit ${GITHUB_SHA::7}. Install it on Android (allow installs from this source)."

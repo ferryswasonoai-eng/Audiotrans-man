@@ -18,7 +18,7 @@ Setiap step: **Vocabulary** (kartu + suara) → **Dialogue** (shadowing) → **Q
 Kotlin, Jetpack Compose (Material 3), Android TextToSpeech (aksen UK, tanpa file audio, tanpa internet), SharedPreferences. minSdk 24.
 
 ## Build
-- CI: GitHub Actions `Build Zia English Course APK` → artifact `ZiaEnglishCourse-debug`.
+- CI: GitHub Actions `Build Zia English Course APK` → artifact `ZiaEnglishCourse-debug`; di `main` juga dipublikasikan sebagai release **Zia English Course (latest)** (`ZiaEnglishCourse.apk`).
 - Lokal: `cd zia-english-course && gradle assembleDebug` (JDK 17, Android SDK 34).
 - Suara butuh mesin TTS di HP (Google Text-to-Speech) dengan data bahasa English (UK).
 
