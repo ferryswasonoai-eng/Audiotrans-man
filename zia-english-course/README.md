@@ -28,7 +28,7 @@ Tiap step: **Vocabulary** (kartu + suara) → **Dialogue** (shadowing) → **Qui
 Ngobrol dengan Mimi (guru sabar), Bruno (teman santai), atau Max (role-play pelayan kafe). Bicara lewat mikrofon (pengenal suara Google bawaan Android) atau ketik; balasan dibacakan dengan suara karakter, kesalahan grammar dikoreksi lewat baris 💡 *Tip*.
 
 - Tidak perlu API key di HP. App memanggil **proxy Cloudflare Worker** (`worker/`) yang menyimpan key Gemini sebagai secret dan membatasi laju per perangkat, per IP, dan global agar kuota gratis tidak habis. Percakapan dikirim ke Google Gemini lewat proxy itu.
-- Model bawaan: `gemini-flash-latest` (alias, diatur lewat variabel `GEMINI_MODEL` di Worker). Ketersediaan paket gratis Gemini bergantung model dan bisa berubah; cek https://ai.google.dev/gemini-api/docs/pricing.
+- Model utama `gemini-flash-lite-latest` (cepat) dengan cadangan `gemini-flash-latest`, diatur lewat variabel `GEMINI_MODEL` dan `GEMINI_FALLBACK` di Worker. Balasan biasanya 2–12 detik (tergantung beban Gemini). Ketersediaan paket gratis Gemini bergantung model dan bisa berubah; cek https://ai.google.dev/gemini-api/docs/pricing.
 
 #### Deploy proxy (sekali)
 1. Buat key di https://aistudio.google.com (Get API key).
