@@ -18,7 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
@@ -30,52 +29,42 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 
-// ---------- Klien API (Claude Messages API, memakai API key milik user) ----------
+// ---------- Klien proxy AI (Cloudflare Worker -> Gemini; tidak ada API key di app) ----------
 
-object Claude {
-    suspend fun chat(apiKey: String, model: String, system: String, turns: List<Pair<String, String>>): String =
+const val PROXY_URL = "https://zia-ai-proxy.ferry-swasono.workers.dev/chat"
+
+object AiProxy {
+    suspend fun chat(deviceId: String, system: String, turns: List<Pair<String, String>>): String =
         withContext(Dispatchers.IO) {
             val msgs = JSONArray()
             turns.forEach { (role, text) -> msgs.put(JSONObject().put("role", role).put("content", text)) }
-            val body = JSONObject()
-                .put("model", model)
-                .put("max_tokens", 300)
-                .put("system", system)
-                .put("messages", msgs)
+            val body = JSONObject().put("system", system).put("messages", msgs)
 
-            val conn = URL("https://api.anthropic.com/v1/messages").openConnection() as HttpURLConnection
+            val conn = URL(PROXY_URL).openConnection() as HttpURLConnection
             try {
                 conn.requestMethod = "POST"
                 conn.connectTimeout = 15_000
                 conn.readTimeout = 60_000
                 conn.doOutput = true
                 conn.setRequestProperty("content-type", "application/json")
-                conn.setRequestProperty("x-api-key", apiKey)
-                conn.setRequestProperty("anthropic-version", "2023-06-01")
+                conn.setRequestProperty("x-device-id", deviceId)
                 conn.outputStream.use { it.write(body.toString().toByteArray()) }
 
                 val code = conn.responseCode
                 val text = (if (code in 200..299) conn.inputStream else conn.errorStream)
                     ?.bufferedReader()?.use { it.readText() }.orEmpty()
                 if (code !in 200..299) {
-                    val detail = runCatching { JSONObject(text).getJSONObject("error").getString("message") }
-                        .getOrDefault(text.take(200))
+                    val err = runCatching { JSONObject(text).getString("error") }.getOrDefault("")
                     throw IOException(
-                        when (code) {
-                            401 -> "API key tidak valid (401). Periksa kembali key Anda."
-                            404 -> "Model tidak ditemukan (404). Cek nama model di pengaturan."
-                            429 -> "Terlalu banyak permintaan atau kuota habis (429)."
-                            else -> "Error $code: $detail"
+                        when {
+                            err == "not_configured" -> "Server AI belum diaktifkan oleh pemilik app."
+                            code == 429 -> "Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi."
+                            code == 502 -> "Layanan AI sedang bermasalah. Coba lagi nanti."
+                            else -> "Gagal ($code). Coba lagi."
                         },
                     )
                 }
-                val content = JSONObject(text).getJSONArray("content")
-                buildString {
-                    for (i in 0 until content.length()) {
-                        val b = content.getJSONObject(i)
-                        if (b.optString("type") == "text") append(b.getString("text"))
-                    }
-                }.trim()
+                JSONObject(text).getString("reply").trim()
             } finally {
                 conn.disconnect()
             }
@@ -143,8 +132,6 @@ fun TalkScreen(speaker: Speaker, settings: AppSettings, onBack: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var muted by remember { mutableStateOf(false) }
-    var showKey by remember { mutableStateOf(false) }
-    var hasKey by remember { mutableStateOf(settings.apiKey.isNotBlank()) }
     val listState = rememberLazyListState()
 
     DisposableEffect(Unit) { onDispose { speaker.stop() } }
@@ -157,7 +144,6 @@ fun TalkScreen(speaker: Speaker, settings: AppSettings, onBack: () -> Unit) {
     fun send(text: String) {
         val t = text.trim()
         if (t.isEmpty() || busy) return
-        if (settings.apiKey.isBlank()) { showKey = true; return }
         val p = persona
         val list = msgs
         list.add(Msg("user", t))
@@ -166,7 +152,7 @@ fun TalkScreen(speaker: Speaker, settings: AppSettings, onBack: () -> Unit) {
         error = null
         val turns = list.drop(1).map { it.role to it.text }
         scope.launch {
-            runCatching { Claude.chat(settings.apiKey, settings.model, systemPrompt(p), turns) }
+            runCatching { AiProxy.chat(settings.deviceId, systemPrompt(p), turns) }
                 .onSuccess { raw ->
                     val (main, tip) = splitTip(raw)
                     list.add(Msg("assistant", main, tip))
@@ -199,48 +185,11 @@ fun TalkScreen(speaker: Speaker, settings: AppSettings, onBack: () -> Unit) {
         }
     }
 
-    if (showKey) {
-        var key by remember { mutableStateOf(settings.apiKey) }
-        var model by remember { mutableStateOf(settings.model) }
-        AlertDialog(
-            onDismissRequest = { showKey = false },
-            title = { Text("Pengaturan AI") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        "Fitur ini memakai API key Anthropic milik Anda sendiri. Key hanya disimpan di HP ini; " +
-                            "percakapan dikirim ke Anthropic dan biaya masuk ke akun Anda.",
-                        fontSize = 12.sp,
-                    )
-                    OutlinedTextField(
-                        value = key, onValueChange = { key = it }, singleLine = true,
-                        label = { Text("API key (sk-ant-…)") },
-                        visualTransformation = PasswordVisualTransformation(),
-                    )
-                    OutlinedTextField(
-                        value = model, onValueChange = { model = it }, singleLine = true,
-                        label = { Text("Model") },
-                    )
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    settings.apiKey = key
-                    settings.model = model
-                    hasKey = settings.apiKey.isNotBlank()
-                    showKey = false
-                }) { Text("Simpan") }
-            },
-            dismissButton = { TextButton(onClick = { showKey = false }) { Text("Batal") } },
-        )
-    }
-
     Column(Modifier.fillMaxSize()) {
         TopBar("💬 Talk with AI", onBack) {
             TextButton(onClick = { muted = !muted; if (muted) speaker.stop() }) {
                 Text(if (muted) "🔇" else "🔊", fontSize = 20.sp)
             }
-            TextButton(onClick = { showKey = true }) { Text("⚙", color = Color.White, fontSize = 20.sp) }
         }
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             personas.forEach { p ->
@@ -255,18 +204,10 @@ fun TalkScreen(speaker: Speaker, settings: AppSettings, onBack: () -> Unit) {
             }
         }
         Text(persona.blurb, fontSize = 12.sp, color = Color.Gray, modifier = Modifier.padding(horizontal = 16.dp))
-
-        if (!hasKey) {
-            Card(
-                Modifier.padding(12.dp),
-                colors = CardDefaults.cardColors(containerColor = Sun),
-            ) {
-                Column(Modifier.padding(12.dp)) {
-                    Text("Masukkan API key Anthropic untuk mulai ngobrol.", fontWeight = FontWeight.Bold)
-                    Button(onClick = { showKey = true }, modifier = Modifier.padding(top = 6.dp)) { Text("Atur API key") }
-                }
-            }
-        }
+        Text(
+            "Percakapan diproses AI (Google Gemini) lewat server Zia. Jangan kirim data pribadi.",
+            fontSize = 11.sp, color = Color.Gray, modifier = Modifier.padding(horizontal = 16.dp),
+        )
 
         LazyColumn(
             Modifier.weight(1f),
