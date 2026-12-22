@@ -111,7 +111,9 @@ Rules:
 """.trimIndent()
 
 /** Pisahkan balasan dan baris "Tip:" (koreksi). Hanya balasan yang dibacakan. */
-fun splitTip(raw: String): Pair<String, String?> {
+fun splitTip(rawReply: String): Pair<String, String?> {
+    // Hapus markdown (*woof*, **bold**) agar tidak dibacakan "asterisk" oleh TTS.
+    val raw = rawReply.replace("*", "").replace("_", " ")
     val i = raw.indexOf("Tip:", ignoreCase = true)
     if (i < 0) return raw.trim() to null
     val main = raw.substring(0, i).trim()

@@ -54,23 +54,39 @@ export default {
     while (contents.length && contents[0].role !== "user") contents.shift();
     if (!contents.length) return json({ error: "no_messages" }, 400);
 
-    // --- panggil Gemini ---
-    const model = env.GEMINI_MODEL || "gemini-flash-latest";
-    const upstream = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-      {
-        method: "POST",
-        headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-        body: JSON.stringify({
-          systemInstruction: system ? { parts: [{ text: system }] } : undefined,
-          contents,
-          generationConfig: { maxOutputTokens: 800, temperature: 0.7 },
-        }),
-      },
-    );
-
-    if (upstream.status === 429) return json({ error: "quota" }, 429);
-    if (!upstream.ok) return json({ error: "upstream", status: upstream.status }, 502);
+    // --- panggil Gemini (model utama, lalu cadangan bila sibuk/timeout) ---
+    const models = [env.GEMINI_MODEL || "gemini-flash-latest", env.GEMINI_FALLBACK].filter(Boolean);
+    const payload = JSON.stringify({
+      systemInstruction: system ? { parts: [{ text: system }] } : undefined,
+      contents,
+      generationConfig: { maxOutputTokens: 800, temperature: 0.7 },
+    });
+    let upstream = null;
+    let lastError = { error: "upstream_timeout" };
+    let status = 502;
+    for (const model of models) {
+      try {
+        const r = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+          {
+            method: "POST",
+            headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+            body: payload,
+            signal: AbortSignal.timeout(20000),
+          },
+        );
+        if (r.ok) {
+          upstream = r;
+          break;
+        }
+        status = r.status === 429 ? 429 : 502;
+        lastError = { error: r.status === 429 ? "quota" : "upstream", status: r.status, model };
+      } catch (e) {
+        status = 504;
+        lastError = { error: "upstream_timeout", model };
+      }
+    }
+    if (!upstream) return json(lastError, status);
 
     const data = await upstream.json();
     const parts = data?.candidates?.[0]?.content?.parts ?? [];
