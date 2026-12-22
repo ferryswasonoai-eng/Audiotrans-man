@@ -12,12 +12,32 @@ android {
         applicationId = "com.ferry.zia"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
+        // CI mengisi versionCode/versionName (naik tiap build) agar fitur update bisa membandingkan versi.
+        versionCode = (project.findProperty("versionCode") as String?)?.toInt() ?: 1
+        versionName = (project.findProperty("versionName") as String?) ?: "1.0.0"
+    }
+
+    // Kunci penandatangan tetap (dari CI via GitHub Secrets) supaya APK baru bisa menimpa APK lama.
+    // Tanpa env ini (build lokal), Gradle memakai debug key bawaan.
+    val ksFile = System.getenv("ZIA_KEYSTORE_FILE")
+    if (!ksFile.isNullOrBlank()) {
+        signingConfigs {
+            create("zia") {
+                storeFile = file(ksFile)
+                storePassword = System.getenv("ZIA_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("ZIA_KEY_ALIAS") ?: "zia"
+                keyPassword = System.getenv("ZIA_KEYSTORE_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release { isMinifyEnabled = false }
+        val z = signingConfigs.findByName("zia")
+        if (z != null) {
+            getByName("debug").signingConfig = z
+            getByName("release").signingConfig = z
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -33,4 +53,5 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.activity:activity-compose:1.9.2")
     implementation("androidx.core:core-ktx:1.13.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 }
