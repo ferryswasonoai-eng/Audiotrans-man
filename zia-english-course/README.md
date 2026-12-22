@@ -1,26 +1,49 @@
 # Zia English Course
 
-Aplikasi Android belajar bahasa Inggris untuk pemula (level A1), terinspirasi format kursus BBC Learning English. Seluruh materi ditulis sendiri (bukan salinan konten BBC).
+Aplikasi Android belajar bahasa Inggris untuk pemula (A1 → A2), terinspirasi format kursus BBC Learning English. Seluruh materi ditulis sendiri (bukan salinan konten BBC).
 
-## 5 Step
+## Fitur
 
+### 10 Step kursus
 | Step | Topik | Tata bahasa |
 |---|---|---|
 | 1 | Greetings & Introductions | Sapaan, *my name is* |
 | 2 | Numbers & Days | Angka, hari, jam |
 | 3 | Me & My Family | *am / is / are* |
-| 4 | Daily Routine | Present Simple (*I go, she goes, doesn't*) |
+| 4 | Daily Routine | Present Simple |
 | 5 | Food & Shopping | *I'd like…*, *How much is it?* |
+| 6 | Around Town | Arah jalan, *next to* |
+| 7 | Health & Body | *have a headache*, *has a fever* |
+| 8 | Hobbies & Free Time | *like + V-ing* |
+| 9 | Yesterday | Past Simple (*went, ate, didn't*) |
+| 10 | Weather & Plans | *will*, *going to* |
 
-Setiap step: **Vocabulary** (kartu + suara) → **Dialogue** (shadowing) → **Quiz** 5 soal. Lulus bila ≥ 3 benar; step berikutnya terbuka. Skor tersimpan di perangkat.
+Tiap step: **Vocabulary** (kartu + suara) → **Dialogue** (shadowing) → **Quiz** 5 soal. Lulus bila ≥ 3 benar; step berikutnya terbuka.
+
+### Stories & Radio
+- **Interactive Stories**: cerita dengan karakter kucing/anjing (Mimi, Bruno, Luna, Max, Mr. Pug). Suara tiap karakter berbeda (pitch kucing tinggi, anjing rendah). Ada pilihan yang mengubah jalan cerita, lalu latihan pemahaman bacaan.
+- **Zia FM Radio**: segmen siaran (berita pagi, memasak, wawancara). Teks disembunyikan secara default untuk latihan mendengarkan, ada mode putar pelan, lalu soal mendengarkan.
+
+### Talk with AI (suara)
+Ngobrol dengan Mimi (guru sabar), Bruno (teman santai), atau Max (role-play pelayan kafe). Bicara lewat mikrofon (pengenal suara Google bawaan Android) atau ketik; balasan dibacakan dengan suara karakter, kesalahan grammar dikoreksi lewat baris 💡 *Tip*.
+
+- Memakai **API key Anthropic milik Anda sendiri** (ikon ⚙ di layar Talk). Key hanya disimpan di HP; percakapan dikirim ke Anthropic dan biayanya masuk ke akun Anda. Model bawaan: `claude-haiku-5-5` (bisa diganti).
+- Tidak ada key di dalam APK.
+
+### Update dari dalam app
+Home menampilkan banner **Perbarui sekarang** bila ada versi baru di Release `zia-latest`. App mengunduh APK dan membuka installer Android; progres belajar tetap karena APK selalu ditandatangani dengan kunci yang sama.
+- Pertama kali, Android meminta izin "pasang aplikasi dari sumber ini" untuk Zia.
+- **Syarat sekali jalan:** kunci penandatangan harus ada di GitHub Secrets (`ZIA_KEYSTORE_BASE64`, `ZIA_KEYSTORE_PASSWORD`). Jalankan `scripts/make-signing-key.sh` di komputer Anda. Kunci **tidak** disimpan di repo. Tanpa secret ini CI memakai kunci acak dan installer Android akan menolak update ("konflik dengan versi terpasang").
+- Instalasi dari versi lama (kunci berbeda) ke versi pertama yang memakai kunci tetap butuh **uninstall sekali**. Setelahnya cukup tekan Perbarui.
 
 ## Teknologi
-Kotlin, Jetpack Compose (Material 3), Android TextToSpeech (aksen UK, tanpa file audio, tanpa internet), SharedPreferences. minSdk 24.
+Kotlin, Jetpack Compose (Material 3), Android TextToSpeech (aksen UK), RecognizerIntent, SharedPreferences, HttpURLConnection. minSdk 24.
 
 ## Build
-- CI: GitHub Actions `Build Zia English Course APK` → artifact `ZiaEnglishCourse-debug`; di `main` juga dipublikasikan sebagai release **Zia English Course (latest)** (`ZiaEnglishCourse.apk`).
+- CI: GitHub Actions `Build Zia English Course APK` → artifact `ZiaEnglishCourse-debug`; di `main` juga dipublikasikan sebagai release **Zia English Course (latest)** (`ZiaEnglishCourse.apk` + `version.json`). `versionCode` = 100 + nomor run.
 - Lokal: `cd zia-english-course && gradle assembleDebug` (JDK 17, Android SDK 34).
 - Suara butuh mesin TTS di HP (Google Text-to-Speech) dengan data bahasa English (UK).
 
-## Tambah step
-Tambahkan objek `Lesson` di `app/src/main/java/com/ferry/zia/Data.kt`.
+## Tambah materi
+- Step: tambahkan `Lesson` di `Data.kt`.
+- Cerita / radio: tambahkan `Story` / `RadioShow` di `Stories.kt`.
