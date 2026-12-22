@@ -27,8 +27,13 @@ Tiap step: **Vocabulary** (kartu + suara) → **Dialogue** (shadowing) → **Qui
 ### Talk with AI (suara)
 Ngobrol dengan Mimi (guru sabar), Bruno (teman santai), atau Max (role-play pelayan kafe). Bicara lewat mikrofon (pengenal suara Google bawaan Android) atau ketik; balasan dibacakan dengan suara karakter, kesalahan grammar dikoreksi lewat baris 💡 *Tip*.
 
-- Memakai **API key Anthropic milik Anda sendiri** (ikon ⚙ di layar Talk). Key hanya disimpan di HP; percakapan dikirim ke Anthropic dan biayanya masuk ke akun Anda. Model bawaan: `claude-haiku-5-5` (bisa diganti).
-- Tidak ada key di dalam APK.
+- Tidak perlu API key di HP. App memanggil **proxy Cloudflare Worker** (`worker/`) yang menyimpan key Gemini sebagai secret dan membatasi laju per perangkat, per IP, dan global agar kuota gratis tidak habis. Percakapan dikirim ke Google Gemini lewat proxy itu.
+- Model bawaan: `gemini-flash-latest` (alias, diatur lewat variabel `GEMINI_MODEL` di Worker). Ketersediaan paket gratis Gemini bergantung model dan bisa berubah; cek https://ai.google.dev/gemini-api/docs/pricing.
+
+#### Deploy proxy (sekali)
+1. Buat key di https://aistudio.google.com (Get API key).
+2. `cd worker && npx wrangler deploy` lalu `npx wrangler secret put GEMINI_API_KEY` (tempel key). Jangan commit key.
+3. Alamat Worker dipakai di `PROXY_URL` (`Talk.kt`). Tanpa secret, Worker membalas 503 dan app menampilkan "Server AI belum diaktifkan".
 
 ### Update dari dalam app
 Home menampilkan banner **Perbarui sekarang** bila ada versi baru di Release `zia-latest`. App mengunduh APK dan membuka installer Android; progres belajar tetap karena APK selalu ditandatangani dengan kunci yang sama.
@@ -37,7 +42,7 @@ Home menampilkan banner **Perbarui sekarang** bila ada versi baru di Release `zi
 - Instalasi dari versi lama (kunci berbeda) ke versi pertama yang memakai kunci tetap butuh **uninstall sekali**. Setelahnya cukup tekan Perbarui.
 
 ## Teknologi
-Kotlin, Jetpack Compose (Material 3), Android TextToSpeech (aksen UK), RecognizerIntent, SharedPreferences, HttpURLConnection. minSdk 24.
+Kotlin, Jetpack Compose (Material 3), Android TextToSpeech (aksen UK), RecognizerIntent, SharedPreferences, HttpURLConnection, Cloudflare Workers (proxy Gemini). minSdk 24.
 
 ## Build
 - CI: GitHub Actions `Build Zia English Course APK` → artifact `ZiaEnglishCourse-debug`; di `main` juga dipublikasikan sebagai release **Zia English Course (latest)** (`ZiaEnglishCourse.apk` + `version.json`). `versionCode` = 100 + nomor run.

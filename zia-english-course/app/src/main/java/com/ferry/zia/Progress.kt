@@ -22,19 +22,12 @@ class Progress(context: Context) {
     fun unlocked(no: Int): Boolean = no == 1 || passed(no - 1)
 }
 
-/** Pengaturan fitur Talk with AI. API key hanya disimpan di HP ini. */
+/** ID acak per instalasi, dikirim ke proxy AI hanya untuk pembatasan laju (bukan data pribadi). */
 class AppSettings(context: Context) {
     private val prefs = context.getSharedPreferences("zia_settings", Context.MODE_PRIVATE)
 
-    var apiKey: String
-        get() = prefs.getString("api_key", "") ?: ""
-        set(v) = prefs.edit().putString("api_key", v.trim()).apply()
-
-    var model: String
-        get() = prefs.getString("model", DEFAULT_MODEL) ?: DEFAULT_MODEL
-        set(v) = prefs.edit().putString("model", v.trim().ifEmpty { DEFAULT_MODEL }).apply()
-
-    companion object {
-        const val DEFAULT_MODEL = "claude-haiku-5-5"
-    }
+    val deviceId: String
+        get() = prefs.getString("device_id", null) ?: java.util.UUID.randomUUID().toString().also {
+            prefs.edit().putString("device_id", it).apply()
+        }
 }
