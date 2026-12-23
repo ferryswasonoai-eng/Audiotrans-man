@@ -59,6 +59,19 @@ fun ziaTypography(): Typography {
 }
 
 @Composable
+fun ZiaTheme(content: @Composable () -> Unit) {
+    MaterialTheme(
+        colorScheme = lightColorScheme(
+            primary = DuoGreen, onPrimary = Color.White,
+            secondary = DuoBlue, background = Color.White, surface = Color.White,
+            onBackground = DuoText, onSurface = DuoText,
+        ),
+        typography = ziaTypography(),
+        content = content,
+    )
+}
+
+@Composable
 fun TopBar(title: String, onBack: () -> Unit, actions: @Composable RowScope.() -> Unit = {}) {
     Column(Modifier.fillMaxWidth().background(Color.White).statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {

@@ -18,14 +18,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme(
-                colorScheme = lightColorScheme(
-                    primary = DuoGreen, onPrimary = Color.White,
-                    secondary = DuoBlue, background = Color.White, surface = Color.White,
-                    onBackground = DuoText, onSurface = DuoText,
-                ),
-                typography = ziaTypography(),
-            ) {
+            ZiaTheme {
                 Surface(Modifier.fillMaxSize()) { App() }
             }
         }
