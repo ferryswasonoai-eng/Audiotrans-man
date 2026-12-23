@@ -138,9 +138,10 @@ fun TalkScreen(speaker: Speaker, settings: AppSettings, onBack: () -> Unit) {
 
     DisposableEffect(Unit) { onDispose { speaker.stop() } }
     LaunchedEffect(persona) { speaker.say(persona.greeting, voice = charOf(persona.name).voice) }
+    // Transkrip bergulir otomatis ke pesan terbaru (dan indikator mengetik).
     LaunchedEffect(msgs.size, busy) {
-        val n = listState.layoutInfo.totalItemsCount
-        if (n > 0) listState.animateScrollToItem(n - 1)
+        val last = msgs.size - 1 + (if (busy) 1 else 0)
+        if (last >= 0) listState.animateScrollToItem(last)
     }
 
     fun send(text: String) {

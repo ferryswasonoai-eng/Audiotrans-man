@@ -5,6 +5,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -70,20 +72,63 @@ fun VocabTab(lesson: Lesson, speaker: Speaker) {
 
 @Composable
 fun DialogueTab(lesson: Lesson, speaker: Speaker) {
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        item { Text("Ketuk tiap baris untuk mendengar. Ulangi keras-keras (shadowing).", fontSize = 12.sp, color = Color.Gray) }
-        items(lesson.dialogue) { line ->
+    var playing by remember(lesson.no) { mutableStateOf(false) }
+    var cur by remember(lesson.no) { mutableStateOf(-1) }
+    val listState = rememberLazyListState()
+    DisposableEffect(lesson.no) { onDispose { speaker.stop() } }
+    // Transkrip bergulir mengikuti audio.
+    LaunchedEffect(cur) { if (cur >= 0) listState.animateScrollToItem(cur + 1) } // +1: item pertama = tombol putar
+
+    LazyColumn(
+        Modifier.fillMaxSize(),
+        state = listState,
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        item {
+            Column {
+                Button(onClick = {
+                    if (playing) {
+                        speaker.stop(); playing = false; cur = -1
+                    } else {
+                        playing = true
+                        speaker.playSequence(
+                            lesson.dialogue.map { it.text to charOf(it.speaker).voice },
+                            onLine = { cur = it },
+                            onEnd = { playing = false; cur = -1 },
+                        )
+                    }
+                }) { Text(if (playing) "⏹ Berhenti" else "▶ Putar seluruh dialog") }
+                Text(
+                    "Teks ikut bergulir dan menyala saat dibacakan. Ketuk baris untuk mengulang satu kalimat.",
+                    fontSize = 12.sp, color = Color.Gray, modifier = Modifier.padding(top = 6.dp),
+                )
+            }
+        }
+        itemsIndexed(lesson.dialogue) { i, line ->
             val mine = line.speaker == "Zia"
+            val active = cur == i
             Row(Modifier.fillMaxWidth(), horizontalArrangement = if (mine) Arrangement.End else Arrangement.Start) {
                 Column(
                     Modifier
                         .widthIn(max = 300.dp)
-                        .background(if (mine) Teal else Mint, RoundedCornerShape(14.dp))
-                        .clickable { speaker.say(line.text, voice = charOf(line.speaker).voice) }
+                        .background(
+                            when {
+                                active -> Sun
+                                mine -> Teal
+                                else -> Mint
+                            },
+                            RoundedCornerShape(14.dp),
+                        )
+                        .clickable {
+                            speaker.stop(); playing = false; cur = -1
+                            speaker.say(line.text, voice = charOf(line.speaker).voice)
+                        }
                         .padding(12.dp),
                 ) {
-                    Text(line.speaker, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = if (mine) Color.White else Teal)
-                    Text(line.text, fontSize = 17.sp, color = if (mine) Color.White else Color.Black)
+                    val onDark = mine && !active
+                    Text(line.speaker, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = if (onDark) Color.White else Teal)
+                    Text(line.text, fontSize = 17.sp, color = if (onDark) Color.White else Color.Black)
                 }
             }
         }

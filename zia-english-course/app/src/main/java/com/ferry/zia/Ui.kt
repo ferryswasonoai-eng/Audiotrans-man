@@ -9,6 +9,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -18,6 +20,39 @@ val Mint = Color(0xFFE6F4F1)
 val Good = Color(0xFF15803D)
 val Bad = Color(0xFFB91C1C)
 val Sun = Color(0xFFFFF3C4)
+
+/**
+ * Nunito (SIL OFL): huruf bulat geometris yang mirip gaya "Feather Bold" Duolingo.
+ * Feather bersifat proprietari, jadi tidak dipakai. Bobot dibuat lebih tebal dari biasanya:
+ * Normal=Medium(500), Medium=SemiBold(600), SemiBold=Bold(700), Bold=ExtraBold(800).
+ */
+val ZiaFont = FontFamily(
+    Font(R.font.nunito_medium, FontWeight.Normal),
+    Font(R.font.nunito_semibold, FontWeight.Medium),
+    Font(R.font.nunito_bold, FontWeight.SemiBold),
+    Font(R.font.nunito_extrabold, FontWeight.Bold),
+)
+
+fun ziaTypography(): Typography {
+    val b = Typography()
+    return Typography(
+        displayLarge = b.displayLarge.copy(fontFamily = ZiaFont),
+        displayMedium = b.displayMedium.copy(fontFamily = ZiaFont),
+        displaySmall = b.displaySmall.copy(fontFamily = ZiaFont),
+        headlineLarge = b.headlineLarge.copy(fontFamily = ZiaFont),
+        headlineMedium = b.headlineMedium.copy(fontFamily = ZiaFont),
+        headlineSmall = b.headlineSmall.copy(fontFamily = ZiaFont),
+        titleLarge = b.titleLarge.copy(fontFamily = ZiaFont),
+        titleMedium = b.titleMedium.copy(fontFamily = ZiaFont),
+        titleSmall = b.titleSmall.copy(fontFamily = ZiaFont),
+        bodyLarge = b.bodyLarge.copy(fontFamily = ZiaFont),
+        bodyMedium = b.bodyMedium.copy(fontFamily = ZiaFont),
+        bodySmall = b.bodySmall.copy(fontFamily = ZiaFont),
+        labelLarge = b.labelLarge.copy(fontFamily = ZiaFont),
+        labelMedium = b.labelMedium.copy(fontFamily = ZiaFont),
+        labelSmall = b.labelSmall.copy(fontFamily = ZiaFont),
+    )
+}
 
 @Composable
 fun TopBar(title: String, onBack: () -> Unit, actions: @Composable RowScope.() -> Unit = {}) {
