@@ -25,8 +25,10 @@ import java.io.File
 class ScreenshotTest {
     @get:Rule val rule = createComposeRule()
 
+    private fun settle() = rule.mainClock.advanceTimeBy(600)
+
     private fun shot(name: String) {
-        rule.waitForIdle()
+        settle()
         val bmp = rule.onRoot().captureToImage().asAndroidBitmap()
         val f = File("build/screens/$name.png")
         f.parentFile!!.mkdirs()
@@ -35,11 +37,13 @@ class ScreenshotTest {
 
     private fun click(text: String) {
         rule.onNodeWithText(text).performClick()
-        rule.waitForIdle()
+        settle()
     }
 
     @Test
     fun tour() {
+        // Jam dibekukan: animasi/jaringan tidak membuat uji menunggu tanpa akhir.
+        rule.mainClock.autoAdvance = false
         rule.setContent { ZiaTheme { Surface(Modifier.fillMaxSize()) { App() } } }
         shot("01_home")
 
