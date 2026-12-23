@@ -9,6 +9,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -245,8 +246,8 @@ fun StoryScreen(story: Story, speaker: Speaker, progress: Progress, onBack: () -
         TopBar("${story.emoji} ${story.title}", onBack)
         if (quiz) {
             QuizRunner("story_${story.id}", story.quiz, { progress.put("story_${story.id}", it) }) { _, _, retry ->
-                OutlinedButton(onClick = retry) { Text("Ulangi kuis") }
-                TextButton(onClick = onBack) { Text("Kembali ke Stories & Radio") }
+                DuoButton(onClick = retry, kind = DuoKind.Outline, modifier = Modifier.fillMaxWidth()) { Text("ULANGI KUIS") }
+                TextButton(onClick = onBack) { Text("Kembali ke Stories & Radio", color = DuoSub, fontWeight = FontWeight.Bold) }
             }
         } else {
             val current = byId.getValue(trail.last())
@@ -271,14 +272,14 @@ fun StoryScreen(story: Story, speaker: Speaker, progress: Progress, onBack: () -
                 val nx = current.next
                 when {
                     current.choices.isNotEmpty() -> {
-                        Text("Pilih apa yang terjadi selanjutnya:", fontSize = 13.sp)
+                        Text("Pilih apa yang terjadi selanjutnya:", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = DuoText)
                         current.choices.forEach { c ->
-                            OutlinedButton(onClick = { trail.add(c.to) }, modifier = Modifier.fillMaxWidth()) { Text(c.text) }
+                            DuoButton(onClick = { trail.add(c.to) }, kind = DuoKind.Outline, modifier = Modifier.fillMaxWidth()) { Text(c.text) }
                         }
                     }
-                    nx != null -> Button(onClick = { trail.add(nx) }, modifier = Modifier.fillMaxWidth()) { Text("Lanjut ▶") }
-                    else -> Button(onClick = { speaker.stop(); quiz = true }, modifier = Modifier.fillMaxWidth()) {
-                        Text("Latihan pemahaman bacaan ▶")
+                    nx != null -> DuoButton(onClick = { trail.add(nx) }, modifier = Modifier.fillMaxWidth()) { Text("LANJUT ▶") }
+                    else -> DuoButton(onClick = { speaker.stop(); quiz = true }, kind = DuoKind.Blue, modifier = Modifier.fillMaxWidth()) {
+                        Text("LATIHAN PEMAHAMAN BACAAN ▶")
                     }
                 }
             }
@@ -304,15 +305,15 @@ fun RadioScreen(show: RadioShow, speaker: Speaker, progress: Progress, onBack: (
         TopBar("${show.emoji} ${show.title}", onBack)
         if (quiz) {
             QuizRunner("radio_${show.id}", show.quiz, { progress.put("radio_${show.id}", it) }) { _, _, retry ->
-                OutlinedButton(onClick = retry) { Text("Ulangi kuis") }
-                TextButton(onClick = { quiz = false }) { Text("Dengarkan lagi") }
-                TextButton(onClick = onBack) { Text("Kembali ke Stories & Radio") }
+                DuoButton(onClick = retry, kind = DuoKind.Outline, modifier = Modifier.fillMaxWidth()) { Text("ULANGI KUIS") }
+                TextButton(onClick = { quiz = false }) { Text("Dengarkan lagi", color = DuoBlue, fontWeight = FontWeight.Bold) }
+                TextButton(onClick = onBack) { Text("Kembali ke Stories & Radio", color = DuoSub, fontWeight = FontWeight.Bold) }
             }
         } else {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (!playing) {
-                        Button(onClick = {
+                        DuoButton(onClick = {
                             playing = true
                             speaker.speedFactor = if (slow) 0.7f else 1f
                             speaker.playSequence(
@@ -320,18 +321,18 @@ fun RadioScreen(show: RadioShow, speaker: Speaker, progress: Progress, onBack: (
                                 onLine = { cur = it },
                                 onEnd = { playing = false; cur = -1 },
                             )
-                        }) { Text("▶ Putar siaran") }
+                        }, kind = DuoKind.Blue) { Text("▶ PUTAR SIARAN") }
                     } else {
-                        Button(onClick = { stopAll() }) { Text("⏹ Berhenti") }
+                        DuoButton(onClick = { stopAll() }, kind = DuoKind.Red) { Text("⏹ BERHENTI") }
                     }
-                    Button(onClick = { stopAll(); quiz = true }) { Text("Mulai soal ▶") }
+                    DuoButton(onClick = { stopAll(); quiz = true }) { Text("MULAI SOAL ▶") }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Switch(checked = hide, onCheckedChange = { hide = it })
+                    Switch(checked = hide, onCheckedChange = { hide = it }, colors = SwitchDefaults.colors(checkedTrackColor = DuoGreen))
                     Text("  Sembunyikan teks (latihan mendengarkan)", fontSize = 13.sp)
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Switch(checked = slow, onCheckedChange = { slow = it })
+                    Switch(checked = slow, onCheckedChange = { slow = it }, colors = SwitchDefaults.colors(checkedTrackColor = DuoGreen))
                     Text("  🐢 Putar pelan", fontSize = 13.sp)
                 }
             }

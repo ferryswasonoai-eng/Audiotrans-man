@@ -1,6 +1,7 @@
 package com.ferry.zia
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -30,18 +31,24 @@ fun LessonScreen(
     val tabs = listOf("Vocabulary", "Dialogue", "Quiz")
     Column(Modifier.fillMaxSize()) {
         TopBar("Step ${lesson.no}: ${lesson.title}", onBack)
-        TabRow(selectedTabIndex = tab) {
-            tabs.forEachIndexed { i, t -> Tab(selected = tab == i, onClick = { tab = i }, text = { Text(t) }) }
+        TabRow(selectedTabIndex = tab, containerColor = Color.White, contentColor = DuoGreenDark) {
+            tabs.forEachIndexed { i, t ->
+                Tab(
+                    selected = tab == i, onClick = { tab = i },
+                    text = { Text(t.uppercase(), fontWeight = FontWeight.Bold, fontSize = 13.sp, letterSpacing = 0.8.sp) },
+                    selectedContentColor = DuoGreenDark, unselectedContentColor = DuoSub,
+                )
+            }
         }
         when (tab) {
             0 -> VocabTab(lesson, speaker)
             1 -> DialogueTab(lesson, speaker)
             else -> QuizRunner("lesson_${lesson.no}", lesson.quiz, onFinish) { _, passed, retry ->
                 if (passed) {
-                    Button(onClick = onNext) { Text(if (lesson.no < lessons.size) "Lanjut ke Step ${lesson.no + 1}" else "Selesai 🎓") }
+                    DuoButton(onClick = onNext, modifier = Modifier.fillMaxWidth()) { Text(if (lesson.no < lessons.size) "LANJUT KE STEP ${lesson.no + 1}" else "SELESAI 🎓") }
                 }
-                OutlinedButton(onClick = retry, modifier = Modifier.padding(top = 8.dp)) { Text("Ulangi kuis") }
-                TextButton(onClick = onBack) { Text("Kembali ke daftar step") }
+                DuoButton(onClick = retry, kind = DuoKind.Outline, modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) { Text("ULANGI KUIS") }
+                TextButton(onClick = onBack) { Text("Kembali ke daftar step", color = DuoSub, fontWeight = FontWeight.Bold) }
             }
         }
     }
@@ -50,17 +57,14 @@ fun LessonScreen(
 @Composable
 fun VocabTab(lesson: Lesson, speaker: Speaker) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        item { Text("Ketuk kartu untuk mendengar kata. 🐢 = pelan, 🔊 = contoh kalimat.", fontSize = 12.sp, color = Color.Gray) }
+        item { Text("Ketuk kartu untuk mendengar kata. 🐢 = pelan, 🔊 = contoh kalimat.", fontSize = 13.sp, color = DuoSub) }
         items(lesson.vocab) { v ->
-            Card(
-                onClick = { speaker.say(v.word) },
-                colors = CardDefaults.cardColors(containerColor = Mint),
-            ) {
+            DuoCard(Modifier.fillMaxWidth(), onClick = { speaker.say(v.word) }) {
                 Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(v.word, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-                        Text(v.meaning, color = Teal)
-                        Text("“${v.example}”", fontSize = 13.sp, color = Color.DarkGray)
+                        Text(v.word, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = DuoText)
+                        Text(v.meaning, color = DuoBlue, fontWeight = FontWeight.Bold)
+                        Text("“${v.example}”", fontSize = 13.sp, color = DuoSub)
                     }
                     TextButton(onClick = { speaker.say(v.word, slow = true) }) { Text("🐢", fontSize = 22.sp) }
                     TextButton(onClick = { speaker.say(v.example) }) { Text("🔊", fontSize = 22.sp) }
@@ -87,7 +91,7 @@ fun DialogueTab(lesson: Lesson, speaker: Speaker) {
     ) {
         item {
             Column {
-                Button(onClick = {
+                DuoButton(onClick = {
                     if (playing) {
                         speaker.stop(); playing = false; cur = -1
                     } else {
@@ -98,10 +102,10 @@ fun DialogueTab(lesson: Lesson, speaker: Speaker) {
                             onEnd = { playing = false; cur = -1 },
                         )
                     }
-                }) { Text(if (playing) "⏹ Berhenti" else "▶ Putar seluruh dialog") }
+                }, kind = DuoKind.Blue) { Text(if (playing) "⏹ BERHENTI" else "▶ PUTAR SELURUH DIALOG") }
                 Text(
                     "Teks ikut bergulir dan menyala saat dibacakan. Ketuk baris untuk mengulang satu kalimat.",
-                    fontSize = 12.sp, color = Color.Gray, modifier = Modifier.padding(top = 6.dp),
+                    fontSize = 12.sp, color = DuoSub, modifier = Modifier.padding(top = 6.dp),
                 )
             }
         }
@@ -114,12 +118,13 @@ fun DialogueTab(lesson: Lesson, speaker: Speaker) {
                         .widthIn(max = 300.dp)
                         .background(
                             when {
-                                active -> Sun
-                                mine -> Teal
-                                else -> Mint
+                                active -> DuoYellowTint
+                                mine -> DuoBlue
+                                else -> Color.White
                             },
-                            RoundedCornerShape(14.dp),
+                            RoundedCornerShape(16.dp),
                         )
+                        .border(2.dp, if (active) DuoYellow else if (mine) DuoBlueDark else DuoGray, RoundedCornerShape(16.dp))
                         .clickable {
                             speaker.stop(); playing = false; cur = -1
                             speaker.say(line.text, voice = charOf(line.speaker).voice)
@@ -127,8 +132,8 @@ fun DialogueTab(lesson: Lesson, speaker: Speaker) {
                         .padding(12.dp),
                 ) {
                     val onDark = mine && !active
-                    Text(line.speaker, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = if (onDark) Color.White else Teal)
-                    Text(line.text, fontSize = 17.sp, color = if (onDark) Color.White else Color.Black)
+                    Text(line.speaker, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = if (onDark) Color.White else DuoBlue)
+                    Text(line.text, fontSize = 17.sp, color = if (onDark) Color.White else DuoText)
                 }
             }
         }
