@@ -7,6 +7,7 @@ import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -197,16 +198,15 @@ fun TalkScreen(speaker: Speaker, settings: AppSettings, onBack: () -> Unit) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             personas.forEach { p ->
                 val sel = p == persona
-                Button(
+                DuoButton(
                     onClick = { if (!busy) persona = p },
                     modifier = Modifier.weight(1f),
-                    contentPadding = PaddingValues(horizontal = 4.dp),
-                    colors = if (sel) ButtonDefaults.buttonColors()
-                    else ButtonDefaults.buttonColors(containerColor = Mint, contentColor = Teal),
+                    kind = if (sel) DuoKind.Blue else DuoKind.Outline,
+                    contentPadding = PaddingValues(horizontal = 4.dp, vertical = 10.dp),
                 ) { Text("${p.emoji} ${p.name}") }
             }
         }
-        Text(persona.blurb, fontSize = 12.sp, color = Color.Gray, modifier = Modifier.padding(horizontal = 16.dp))
+        Text(persona.blurb, fontSize = 13.sp, color = DuoSub, modifier = Modifier.padding(horizontal = 16.dp))
         Text(
             "Percakapan diproses AI (Google Gemini) lewat server Zia. Jangan kirim data pribadi.",
             fontSize = 11.sp, color = Color.Gray, modifier = Modifier.padding(horizontal = 16.dp),
@@ -224,11 +224,12 @@ fun TalkScreen(speaker: Speaker, settings: AppSettings, onBack: () -> Unit) {
                     Column(
                         Modifier
                             .widthIn(max = 300.dp)
-                            .background(if (mine) Teal else Mint, RoundedCornerShape(14.dp))
+                            .background(if (mine) DuoBlue else Color.White, RoundedCornerShape(16.dp))
+                            .border(2.dp, if (mine) DuoBlueDark else DuoGray, RoundedCornerShape(16.dp))
                             .padding(10.dp),
                     ) {
-                        if (!mine) Text("${persona.emoji} ${persona.name}", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Teal)
-                        Text(m.text, fontSize = 16.sp, color = if (mine) Color.White else Color.Black)
+                        if (!mine) Text("${persona.emoji} ${persona.name}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = DuoBlue)
+                        Text(m.text, fontSize = 16.sp, color = if (mine) Color.White else DuoText)
                     }
                     if (m.tip != null) {
                         Text(
@@ -236,7 +237,8 @@ fun TalkScreen(speaker: Speaker, settings: AppSettings, onBack: () -> Unit) {
                             modifier = Modifier
                                 .widthIn(max = 300.dp)
                                 .padding(top = 4.dp)
-                                .background(Sun, RoundedCornerShape(10.dp))
+                                .background(DuoYellowTint, RoundedCornerShape(12.dp))
+                                .border(2.dp, DuoYellow, RoundedCornerShape(12.dp))
                                 .padding(8.dp),
                         )
                     }
@@ -247,7 +249,7 @@ fun TalkScreen(speaker: Speaker, settings: AppSettings, onBack: () -> Unit) {
 
         error?.let { Text(it, color = Bad, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 16.dp)) }
         Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Button(onClick = { listen() }, enabled = !busy, contentPadding = PaddingValues(horizontal = 14.dp)) {
+            DuoButton(onClick = { listen() }, enabled = !busy, kind = DuoKind.Blue, contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)) {
                 Text("🎤", fontSize = 20.sp)
             }
             OutlinedTextField(
@@ -255,9 +257,10 @@ fun TalkScreen(speaker: Speaker, settings: AppSettings, onBack: () -> Unit) {
                 modifier = Modifier.weight(1f).padding(horizontal = 6.dp),
                 placeholder = { Text("Type or tap 🎤 to speak") },
                 maxLines = 3,
+                shape = RoundedCornerShape(16.dp),
             )
-            Button(onClick = { send(input) }, enabled = !busy && input.isNotBlank(), contentPadding = PaddingValues(horizontal = 14.dp)) {
-                Text("Send")
+            DuoButton(onClick = { send(input) }, enabled = !busy && input.isNotBlank(), contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)) {
+                Text("SEND")
             }
         }
     }

@@ -42,7 +42,7 @@ Home menampilkan banner **Perbarui sekarang** bila ada versi baru di Release `zi
 - Instalasi dari versi lama (kunci berbeda) ke versi pertama yang memakai kunci tetap butuh **uninstall sekali**. Setelahnya cukup tekan Perbarui.
 
 ## Tampilan & font
-Seluruh teks memakai **Nunito** (SIL Open Font License, `licenses/Nunito-OFL.txt`) dengan bobot tebal, mirip gaya Feather Bold Duolingo. Feather adalah font proprietari Duolingo sehingga tidak dibundel; Nunito dipilih sebagai padanan bergaya bulat-geometris yang boleh didistribusikan. File font: `app/src/main/res/font/` (subset Latin, ±35 KB per bobot).
+Gaya visual terinspirasi aplikasi belajar bahasa gamified (tombol 3D tebal, kartu berbingkai, progres bulat, panel hasil kuis hijau/merah; komponen di `Duo.kt`). Seluruh teks memakai **Nunito** (SIL Open Font License, `licenses/Nunito-OFL.txt`) dengan bobot tebal, mirip gaya Feather Bold Duolingo. Feather adalah font proprietari Duolingo sehingga tidak dibundel; Nunito dipilih sebagai padanan bergaya bulat-geometris yang boleh didistribusikan. File font: `app/src/main/res/font/` (subset Latin, ±35 KB per bobot).
 
 **Transkrip ikut audio:** Radio dan Dialogue di tiap step menyorot baris yang sedang dibacakan dan menggulir otomatis mengikutinya; Stories dan Talk menggulir ke pesan terbaru.
 
