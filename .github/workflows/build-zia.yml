@@ -32,14 +32,27 @@ jobs:
           KS_B64: ${{ secrets.ZIA_KEYSTORE_BASE64 }}
           KS_PASS: ${{ secrets.ZIA_KEYSTORE_PASSWORD }}
         run: |
-          if [ -n "$KS_B64" ]; then
-            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/zia.keystore"
-            echo "ZIA_KEYSTORE_FILE=$RUNNER_TEMP/zia.keystore" >> "$GITHUB_ENV"
-            echo "ZIA_KEYSTORE_PASSWORD=$KS_PASS" >> "$GITHUB_ENV"
-            echo "ZIA_KEY_ALIAS=zia" >> "$GITHUB_ENV"
-          else
+          if [ -z "$KS_B64" ]; then
             echo "::warning::Secret ZIA_KEYSTORE_BASE64 belum diisi. APK memakai kunci acak, update in-app tidak bisa menimpa versi lama."
+            exit 0
           fi
+          if [ -z "$KS_PASS" ]; then
+            echo "::error::Secret ZIA_KEYSTORE_PASSWORD kosong/tidak ada (ZIA_KEYSTORE_BASE64 sudah ada)."
+            exit 1
+          fi
+          # buang spasi/baris baru yang ikut tertempel, lalu decode
+          if ! printf '%s' "$KS_B64" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/zia.keystore" 2>/dev/null; then
+            echo "::error::ZIA_KEYSTORE_BASE64 bukan base64 yang valid (panjang ${#KS_B64} karakter). Isi dengan hasil 'base64 < zia.keystore | tr -d \"\\n\"', bukan path file atau isi mentah."
+            exit 1
+          fi
+          if ! keytool -list -keystore "$RUNNER_TEMP/zia.keystore" -storepass "$KS_PASS" -alias zia >/dev/null 2>&1; then
+            echo "::error::Keystore terbaca tetapi password salah atau alias 'zia' tidak ada."
+            exit 1
+          fi
+          echo "ZIA_KEYSTORE_FILE=$RUNNER_TEMP/zia.keystore" >> "$GITHUB_ENV"
+          echo "ZIA_KEYSTORE_PASSWORD=$KS_PASS" >> "$GITHUB_ENV"
+          echo "ZIA_KEY_ALIAS=zia" >> "$GITHUB_ENV"
+          echo "Kunci penandatangan tetap dipakai."
       - name: Build debug APK
         run: |
           gradle --no-daemon assembleDebug \
