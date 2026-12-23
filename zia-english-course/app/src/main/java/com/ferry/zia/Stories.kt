@@ -289,11 +289,14 @@ fun StoryScreen(story: Story, speaker: Speaker, progress: Progress, onBack: () -
 @Composable
 fun RadioScreen(show: RadioShow, speaker: Speaker, progress: Progress, onBack: () -> Unit) {
     var quiz by remember { mutableStateOf(false) }
-    var hide by remember { mutableStateOf(true) }
+    var hide by remember { mutableStateOf(false) }
     var slow by remember { mutableStateOf(false) }
     var playing by remember { mutableStateOf(false) }
     var cur by remember { mutableStateOf(-1) }
+    val listState = rememberLazyListState()
     DisposableEffect(Unit) { onDispose { speaker.stop(); speaker.speedFactor = 1f } }
+    // Transkrip ikut bergulir mengikuti audio: baris yang sedang dibacakan selalu terlihat.
+    LaunchedEffect(cur) { if (cur >= 0) listState.animateScrollToItem(cur) }
 
     fun stopAll() { speaker.stop(); playing = false; cur = -1 }
 
@@ -334,6 +337,7 @@ fun RadioScreen(show: RadioShow, speaker: Speaker, progress: Progress, onBack: (
             }
             LazyColumn(
                 Modifier.weight(1f),
+                state = listState,
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
