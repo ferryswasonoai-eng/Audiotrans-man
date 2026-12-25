@@ -1,10 +1,10 @@
 # Zia English Course
 
-Aplikasi Android belajar bahasa Inggris untuk pemula (A1 → A2), terinspirasi format kursus BBC Learning English. Seluruh materi ditulis sendiri (bukan salinan konten BBC).
+Aplikasi Android belajar bahasa Inggris untuk pemula (A1 → B1), terinspirasi format kursus BBC Learning English. Seluruh materi ditulis sendiri (bukan salinan konten BBC).
 
 ## Fitur
 
-### 10 Step kursus
+### 25 Step kursus
 | Step | Topik | Tata bahasa |
 |---|---|---|
 | 1 | Greetings & Introductions | Sapaan, *my name is* |
@@ -17,6 +17,21 @@ Aplikasi Android belajar bahasa Inggris untuk pemula (A1 → A2), terinspirasi f
 | 8 | Hobbies & Free Time | *like + V-ing* |
 | 9 | Yesterday | Past Simple (*went, ate, didn't*) |
 | 10 | Weather & Plans | *will*, *going to* |
+| 11 | Shopping & Clothes | *Can I try it on?*, ukuran, diskon |
+| 12 | Food & Restaurant | *I would like…*, memesan, tagihan |
+| 13 | Directions & Transport | *turn left/right*, *next to* |
+| 14 | Right Now (-ing) | Present Continuous |
+| 15 | Habits & Frequency | *always, usually, sometimes, never* |
+| 16 | Comparisons | *-er than*, *the best*, *as … as* |
+| 17 | Travel & Airport | Paspor, bagasi, penerbangan |
+| 18 | At the Hotel | Reservasi, *check in / out* |
+| 19 | Phone Calls & Messages | *Hold on*, *call back*, *text* |
+| 20 | Jobs & Workplace | Kantor, rapat, *deadline* |
+| 21 | Can, Must, Should | Modal: kemampuan, keharusan, saran |
+| 22 | Have You Ever...? | Present Perfect dasar |
+| 23 | Feelings & Opinions | *I think*, *I agree / disagree* |
+| 24 | Home & Neighbourhood | *there is / there are*, ruangan |
+| 25 | Invitations & Plans | *Would you like to…?*, menerima/menolak |
 
 Tiap step: **Vocabulary** (kartu + suara) → **Dialogue** (shadowing) → **Quiz** 5 soal. Lulus bila ≥ 3 benar; step berikutnya terbuka.
 
@@ -36,7 +51,7 @@ Ngobrol dengan Mimi (guru sabar), Bruno (teman santai), atau Max (role-play pela
 3. Alamat Worker dipakai di `PROXY_URL` (`Talk.kt`). Tanpa secret, Worker membalas 503 dan app menampilkan "Server AI belum diaktifkan".
 
 ### Update dari dalam app
-Home menampilkan banner **Perbarui sekarang** bila ada versi baru di Release `zia-latest`. App mengunduh APK dan membuka installer Android; progres belajar tetap karena APK selalu ditandatangani dengan kunci yang sama.
+Home menampilkan satu tombol **Perbarui** di bar atas hanya bila ada versi baru di Release `zia-latest`. App mengunduh APK dan membuka installer Android; progres belajar tetap karena APK selalu ditandatangani dengan kunci yang sama.
 - Pertama kali, Android meminta izin "pasang aplikasi dari sumber ini" untuk Zia.
 - **Syarat sekali jalan:** kunci penandatangan harus ada di GitHub Secrets (`ZIA_KEYSTORE_BASE64`, `ZIA_KEYSTORE_PASSWORD`). Jalankan `scripts/make-signing-key.sh` di komputer Anda. Kunci **tidak** disimpan di repo. Tanpa secret ini CI memakai kunci acak dan installer Android akan menolak update ("konflik dengan versi terpasang").
 - Instalasi dari versi lama (kunci berbeda) ke versi pertama yang memakai kunci tetap butuh **uninstall sekali**. Setelahnya cukup tekan Perbarui.
