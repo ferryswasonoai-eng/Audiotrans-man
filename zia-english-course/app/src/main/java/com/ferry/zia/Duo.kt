@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.sp
 /*
  * Gaya visual "gamified" ala aplikasi belajar bahasa populer: tombol tebal dengan bayangan solid di bawah,
  * kartu berbingkai tebal, progres bulat penuh, warna cerah. Ini gaya umum (bukan aset berhak cipta);
- * font Nunito (SIL OFL) dipakai sebagai pengganti font proprietari.
+ * font Montserrat (SIL OFL) dipakai di seluruh app.
  */
 val DuoGreen = Color(0xFF58CC02)
 val DuoGreenDark = Color(0xFF58A700)

@@ -19,16 +19,13 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlin.math.cos
 import kotlin.math.sin
 
 /*
  * Tema beranda "langit biru": latar gradasi biru dengan tirai & kepingan salju samar, panel navy gelap,
- * tombol gradasi teal-biru berkilau dengan tepi bawah navy, dan font Quicksand (SIL OFL).
+ * tombol gradasi teal-biru berkilau dengan tepi bawah navy, dan font Montserrat (SIL OFL).
  */
 val SkyTop = Color(0xFF1458A8)
 val SkyMid = Color(0xFF1B6FC4)
@@ -37,12 +34,8 @@ val SkyBar = Color(0xFF0F4378)
 val SkyPanel = Color(0xFF0C3A6B)
 val SkyYellow = Color(0xFFF6C90E)
 
-val QuickFont = FontFamily(
-    Font(R.font.quicksand_medium, FontWeight.Normal),
-    Font(R.font.quicksand_semibold, FontWeight.Medium),
-    Font(R.font.quicksand_bold, FontWeight.SemiBold),
-    Font(R.font.quicksand_bold, FontWeight.Bold),
-)
+/** Satu keluarga font untuk seluruh app (lihat ZiaFont di Ui.kt). */
+val QuickFont = ZiaFont
 
 private fun DrawScope.drawSnow(c: Offset, r: Float) {
     val sw = 2.5.dp.toPx()

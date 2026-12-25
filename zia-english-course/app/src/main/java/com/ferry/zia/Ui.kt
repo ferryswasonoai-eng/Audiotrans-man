@@ -26,15 +26,14 @@ val Bad = DuoRedDark
 val Sun = DuoYellowTint
 
 /**
- * Nunito (SIL OFL): huruf bulat geometris mirip "Feather Bold" Duolingo (font aslinya proprietari, tidak dibundel).
- * Semua bobot digeser satu-dua tingkat lebih tebal: Normal=SemiBold(600), Medium=Bold(700),
- * SemiBold=ExtraBold(800), Bold=Black(900).
+ * Montserrat (Google Fonts, SIL OFL) untuk seluruh teks app, mengikuti referensi (Montserrat adalah font merek
+ * pada panduan merek Kahoot). Bobot: Normal=Medium(500), Medium=SemiBold(600), SemiBold=Bold(700), Bold=ExtraBold(800).
  */
 val ZiaFont = FontFamily(
-    Font(R.font.nunito_semibold, FontWeight.Normal),
-    Font(R.font.nunito_bold, FontWeight.Medium),
-    Font(R.font.nunito_extrabold, FontWeight.SemiBold),
-    Font(R.font.nunito_black, FontWeight.Bold),
+    Font(R.font.montserrat_medium, FontWeight.Normal),
+    Font(R.font.montserrat_semibold, FontWeight.Medium),
+    Font(R.font.montserrat_bold, FontWeight.SemiBold),
+    Font(R.font.montserrat_extrabold, FontWeight.Bold),
 )
 
 fun ziaTypography(): Typography {
