@@ -82,6 +82,60 @@
    "audio": "audio/ep9.mp3",
    "transcript": "transcripts/ep9.json",
    "sizeMb": 9.3
+  },
+  {
+   "id": "ep10",
+   "title": "Episode 10",
+   "subtitle": "Scheduling, email follow-up, asking for help",
+   "duration": 1139,
+   "audio": "audio/ep10.mp3",
+   "transcript": "transcripts/ep10.json",
+   "sizeMb": 9.1
+  },
+  {
+   "id": "ep11",
+   "title": "Episode 11",
+   "subtitle": "Opening, disagreeing, summarizing",
+   "duration": 1137,
+   "audio": "audio/ep11.mp3",
+   "transcript": "transcripts/ep11.json",
+   "sizeMb": 9.1
+  },
+  {
+   "id": "ep12",
+   "title": "Episode 12",
+   "subtitle": "Train ticket, taxi, delay",
+   "duration": 1084,
+   "audio": "audio/ep12.mp3",
+   "transcript": "transcripts/ep12.json",
+   "sizeMb": 8.7
+  },
+  {
+   "id": "ep13",
+   "title": "Episode 13",
+   "subtitle": "Gym, healthy habits, booking a table",
+   "duration": 1131,
+   "audio": "audio/ep13.mp3",
+   "transcript": "transcripts/ep13.json",
+   "sizeMb": 9.1
+  },
+  {
+   "id": "ep14",
+   "title": "Episode 14",
+   "subtitle": "Giving, receiving feedback, promotion",
+   "duration": 1161,
+   "audio": "audio/ep14.mp3",
+   "transcript": "transcripts/ep14.json",
+   "sizeMb": 9.3
+  },
+  {
+   "id": "ep19",
+   "title": "Episode 19",
+   "subtitle": "Storytelling, restaurant complaint, final challenge",
+   "duration": 1126,
+   "audio": "audio/ep19.mp3",
+   "transcript": "transcripts/ep19.json",
+   "sizeMb": 9.0
   }
  ]
 }
