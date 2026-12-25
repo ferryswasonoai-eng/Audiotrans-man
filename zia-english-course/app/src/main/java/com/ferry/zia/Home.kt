@@ -66,40 +66,42 @@ fun Home(progress: Progress, upd: UpdateController, go: (String) -> Unit) {
                     }
                 }
             }
-            Tray(upd, go)
+            Tray(go)
         }
     }
 }
 
+/** Satu-satunya tombol pembaruan: hanya muncul bila ada versi baru (atau sedang/ gagal mengunduh). */
 @Composable
 private fun HomeTopBar(done: Int, upd: UpdateController) {
     val s = upd.state
-    val label = when (s) {
-        is UpdState.Available -> "Perbarui"
+    val label: String? = when (s) {
+        is UpdState.Available, UpdState.NeedPermission -> "Perbarui"
         is UpdState.Downloading -> "${s.pct}%"
-        UpdState.Checking -> "Cek…"
-        else -> "v${upd.versionName}"
+        is UpdState.Error -> "Coba lagi"
+        else -> null
     }
     Row(
         Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color(0xFF14518F), Color(0xFF0E3F74)))).padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        val box = RoundedCornerShape(12.dp)
-        Column(
-            Modifier.size(46.dp).clip(box).background(Color.White.copy(alpha = 0.08f)).border(1.5.dp, Color.White.copy(alpha = 0.3f), box)
-                .clickable { upd.check() },
-            verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) { repeat(3) { Box(Modifier.width(20.dp).height(2.5.dp).background(Color.White, RoundedCornerShape(2.dp))) } }
-        Spacer(Modifier.weight(1f))
+        Text("v${upd.versionName}", color = Color.White.copy(alpha = 0.7f), fontSize = 14.sp, modifier = Modifier.weight(1f))
         val pill = RoundedCornerShape(10.dp)
-        Box(
-            Modifier.clip(pill).background(Brush.verticalGradient(listOf(Color(0xFFD5E3F0), Color(0xFF93AECB))))
-                .border(2.dp, Color.White.copy(alpha = 0.45f), pill)
-                .clickable { if (s is UpdState.Available) upd.update() else upd.check() }
-                .padding(horizontal = 18.dp, vertical = 10.dp),
-        ) { Text(label, color = Color(0xFF0F2F55), fontSize = 18.sp, fontWeight = FontWeight.SemiBold) }
-        Spacer(Modifier.width(8.dp))
+        if (label != null) {
+            Box(
+                Modifier.clip(pill).background(Brush.verticalGradient(listOf(Color(0xFFD5E3F0), Color(0xFF93AECB))))
+                    .border(2.dp, Color.White.copy(alpha = 0.45f), pill)
+                    .clickable(enabled = s !is UpdState.Downloading) {
+                        when (s) {
+                            is UpdState.Available -> upd.update()
+                            UpdState.NeedPermission -> upd.afterPermission()
+                            else -> upd.check()
+                        }
+                    }
+                    .padding(horizontal = 18.dp, vertical = 10.dp),
+            ) { Text(label, color = Color(0xFF0F2F55), fontSize = 18.sp, fontWeight = FontWeight.SemiBold) }
+            Spacer(Modifier.width(8.dp))
+        }
         Row(
             Modifier.clip(pill).background(Color(0xFF0C2F57)).padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -137,17 +139,13 @@ private fun HeaderPanel(done: Int) {
 }
 
 @Composable
-private fun Tray(upd: UpdateController, go: (String) -> Unit) {
-    val s = upd.state
+private fun Tray(go: (String) -> Unit) {
     Row(
         Modifier.fillMaxWidth().background(Color(0xFF1B63B5)).padding(vertical = 10.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
     ) {
         Tile("📖", "Stories & Radio", Color(0xFF5B4BE8), Color(0xFF3A2BB0), Color(0xFFB7A8FF)) { go("stories") }
         Tile("🎤", "Talk with AI", Color(0xFF7BE02B), Color(0xFF3E9E0E), Color(0xFFCFF5A8)) { go("talk") }
-        Tile("🚀", if (s is UpdState.Available) "Perbarui" else "Cek update", Color(0xFFFF9B2E), Color(0xFFD2620A), Color(0xFFFFD2A0)) {
-            if (s is UpdState.Available) upd.update() else upd.check()
-        }
     }
 }
 
@@ -163,34 +161,21 @@ private fun Tile(emoji: String, label: String, c1: Color, c2: Color, border: Col
     }
 }
 
+/** Keterangan saja (tanpa tombol): tombol aksinya hanya satu, "Perbarui" di bar atas. */
 @Composable
 fun UpdateBanner(upd: UpdateController) {
     val soft = Color.White.copy(alpha = 0.85f)
     when (val s = upd.state) {
-        UpdState.Idle -> {}
-        UpdState.Checking -> Text("Memeriksa pembaruan…", fontSize = 13.sp, color = soft)
-        UpdState.UpToDate -> Text("✓ Aplikasi sudah versi terbaru", fontSize = 13.sp, color = Color(0xFFB6F59A))
-        is UpdState.Available -> DuoCard(Modifier.fillMaxWidth(), face = DuoYellowTint, edge = DuoYellow) {
-            Column(Modifier.padding(14.dp)) {
-                Text("🚀 Versi baru ${s.info.name} tersedia", fontWeight = FontWeight.SemiBold, color = DuoText)
-                Text("Data & progres belajar Anda tetap aman.", fontSize = 12.sp, color = DuoText)
-                DuoButton(onClick = { upd.update() }, modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) { Text("PERBARUI SEKARANG") }
-            }
-        }
+        is UpdState.Available -> Text("🚀 Versi baru ${s.info.name} tersedia. Progres belajar Anda tetap aman.", fontSize = 13.sp, color = soft)
         is UpdState.Downloading -> Column {
             Text("Mengunduh pembaruan… ${s.pct}%", fontSize = 13.sp, color = soft)
             DuoProgress(s.pct / 100f, Modifier.fillMaxWidth().padding(top = 6.dp), color = SkyYellow, track = Color.White.copy(alpha = 0.18f), height = 12.dp)
         }
-        UpdState.NeedPermission -> DuoCard(Modifier.fillMaxWidth(), face = DuoYellowTint, edge = DuoYellow) {
-            Column(Modifier.padding(14.dp)) {
-                Text("Izinkan Zia memasang aplikasi", fontWeight = FontWeight.SemiBold, color = DuoText)
-                Text("Aktifkan \"Izinkan dari sumber ini\" di layar yang terbuka, kembali ke sini, lalu tekan tombol di bawah.", fontSize = 12.sp, color = DuoText)
-                DuoButton(onClick = { upd.afterPermission(); upd.check() }, kind = DuoKind.Blue, modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) { Text("SUDAH DIIZINKAN, CEK LAGI") }
-            }
-        }
-        is UpdState.Error -> Column {
-            Text(s.msg, color = Color(0xFFFFC2C2), fontSize = 13.sp)
-            TextButton(onClick = { upd.check() }) { Text("Coba lagi", color = Color.White, fontWeight = FontWeight.SemiBold) }
-        }
+        UpdState.NeedPermission -> Text(
+            "Aktifkan \"Izinkan dari sumber ini\" di layar yang terbuka, kembali ke sini, lalu ketuk Perbarui.",
+            fontSize = 13.sp, color = soft,
+        )
+        is UpdState.Error -> Text(s.msg, color = Color(0xFFFFC2C2), fontSize = 13.sp)
+        else -> {}
     }
 }
