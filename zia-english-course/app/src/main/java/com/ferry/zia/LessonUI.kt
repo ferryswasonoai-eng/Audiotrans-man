@@ -35,7 +35,7 @@ fun LessonScreen(
             tabs.forEachIndexed { i, t ->
                 Tab(
                     selected = tab == i, onClick = { tab = i },
-                    text = { Text(t.uppercase(), fontWeight = FontWeight.Bold, fontSize = 13.sp, letterSpacing = 0.8.sp) },
+                    text = { Text(t.uppercase(), fontWeight = FontWeight.Bold, fontSize = 12.sp, letterSpacing = 0.2.sp, maxLines = 1, softWrap = false) },
                     selectedContentColor = DuoGreenDark, unselectedContentColor = DuoSub,
                 )
             }
