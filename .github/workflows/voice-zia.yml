@@ -1,0 +1,36 @@
+name: Zia Voice Pack
+
+# Menyiapkan paket suara Kokoro (bahasa Inggris saja) yang diunduh app dari pre-release "zia-voice".
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/voice-zia.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repack Kokoro v1.0 int8
+        run: |
+          curl -fsSL -o m.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2
+          echo "72c347230107ef8a31098ec4d468a605244beef5f1ed00db97efa13518800653  m.tar.bz2" | sha256sum -c
+          tar xjf m.tar.bz2
+          S=kokoro-int8-multi-lang-v1_0
+          mkdir -p pack/espeak-ng-data/lang/gmw
+          cp $S/{model.int8.onnx,voices.bin,tokens.txt,lexicon-us-en.txt,lexicon-gb-en.txt,LICENSE} pack/
+          cp $S/espeak-ng-data/{phontab,phonindex,phondata,phondata-manifest,intonations,en_dict} pack/espeak-ng-data/
+          cp $S/espeak-ng-data/lang/gmw/en* pack/espeak-ng-data/lang/gmw/
+          (cd pack && zip -qr ../kokoro-v1_0-int8-en.zip .)
+          ls -l *.zip
+      - name: Publish pre-release zia-voice
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view zia-voice >/dev/null 2>&1 || gh release create zia-voice --prerelease --target main \
+            --title "Zia voice pack" \
+            --notes "Kokoro v1.0 int8 (Apache-2.0) dan data espeak-ng (GPL-3.0), dikemas ulang dari rilis tts-models k2-fsa/sherpa-onnx. Diunduh otomatis oleh app Zia."
+          gh release upload zia-voice kokoro-v1_0-int8-en.zip --clobber

@@ -30,4 +30,9 @@ class AppSettings(context: Context) {
         get() = prefs.getString("device_id", null) ?: java.util.UUID.randomUUID().toString().also {
             prefs.edit().putString("device_id", it).apply()
         }
+
+    /** Pakai suara Kokoro bila paketnya terpasang; false = TTS bawaan HP (lebih cepat). */
+    var naturalVoice: Boolean
+        get() = prefs.getBoolean("natural_voice", true)
+        set(v) = prefs.edit().putBoolean("natural_voice", v).apply()
 }
