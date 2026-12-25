@@ -1,177 +1,267 @@
 {
- "version": 1,
- "series": "Everyday English Talk",
- "episodes": [
-  {
-   "id": "ep1",
-   "title": "Episode 1",
-   "subtitle": "Coffee shop, train station, office",
-   "duration": 1164,
-   "audio": "audio/ep1.mp3",
-   "transcript": "transcripts/ep1.json",
-   "sizeMb": 9.3
-  },
-  {
-   "id": "ep2",
-   "title": "Episode 2",
-   "subtitle": "Meeting, phone call, restaurant",
-   "duration": 1277,
-   "audio": "audio/ep2.mp3",
-   "transcript": "transcripts/ep2.json",
-   "sizeMb": 10.2
-  },
-  {
-   "id": "ep3",
-   "title": "Episode 3",
-   "subtitle": "Airport, hotel, directions",
-   "duration": 1155,
-   "audio": "audio/ep3.mp3",
-   "transcript": "transcripts/ep3.json",
-   "sizeMb": 9.2
-  },
-  {
-   "id": "ep4",
-   "title": "Episode 4",
-   "subtitle": "Presentation, weekend chat, shopping",
-   "duration": 1242,
-   "audio": "audio/ep4.mp3",
-   "transcript": "transcripts/ep4.json",
-   "sizeMb": 9.9
-  },
-  {
-   "id": "ep5",
-   "title": "Episode 5",
-   "subtitle": "Negotiation, pharmacy, appointment",
-   "duration": 1208,
-   "audio": "audio/ep5.mp3",
-   "transcript": "transcripts/ep5.json",
-   "sizeMb": 9.7
-  },
-  {
-   "id": "ep6",
-   "title": "Episode 6",
-   "subtitle": "Job interview, new neighbor, video call",
-   "duration": 1258,
-   "audio": "audio/ep6.mp3",
-   "transcript": "transcripts/ep6.json",
-   "sizeMb": 10.1
-  },
-  {
-   "id": "ep7",
-   "title": "Episode 7",
-   "subtitle": "Doctor, lost luggage, car trouble",
-   "duration": 1290,
-   "audio": "audio/ep7.mp3",
-   "transcript": "transcripts/ep7.json",
-   "sizeMb": 10.3
-  },
-  {
-   "id": "ep8",
-   "title": "Episode 8",
-   "subtitle": "Bank, hair salon, customer service",
-   "duration": 1192,
-   "audio": "audio/ep8.mp3",
-   "transcript": "transcripts/ep8.json",
-   "sizeMb": 9.5
-  },
-  {
-   "id": "ep9",
-   "title": "Episode 9",
-   "subtitle": "Apartment, party small talk, making plans",
-   "duration": 1159,
-   "audio": "audio/ep9.mp3",
-   "transcript": "transcripts/ep9.json",
-   "sizeMb": 9.3
-  },
-  {
-   "id": "ep10",
-   "title": "Episode 10",
-   "subtitle": "Scheduling, email follow-up, asking for help",
-   "duration": 1139,
-   "audio": "audio/ep10.mp3",
-   "transcript": "transcripts/ep10.json",
-   "sizeMb": 9.1
-  },
-  {
-   "id": "ep11",
-   "title": "Episode 11",
-   "subtitle": "Opening, disagreeing, summarizing",
-   "duration": 1137,
-   "audio": "audio/ep11.mp3",
-   "transcript": "transcripts/ep11.json",
-   "sizeMb": 9.1
-  },
-  {
-   "id": "ep12",
-   "title": "Episode 12",
-   "subtitle": "Train ticket, taxi, delay",
-   "duration": 1084,
-   "audio": "audio/ep12.mp3",
-   "transcript": "transcripts/ep12.json",
-   "sizeMb": 8.7
-  },
-  {
-   "id": "ep13",
-   "title": "Episode 13",
-   "subtitle": "Gym, healthy habits, booking a table",
-   "duration": 1131,
-   "audio": "audio/ep13.mp3",
-   "transcript": "transcripts/ep13.json",
-   "sizeMb": 9.1
-  },
-  {
-   "id": "ep14",
-   "title": "Episode 14",
-   "subtitle": "Giving, receiving feedback, promotion",
-   "duration": 1161,
-   "audio": "audio/ep14.mp3",
-   "transcript": "transcripts/ep14.json",
-   "sizeMb": 9.3
-  },
-  {
-   "id": "ep15",
-   "title": "Episode 15",
-   "subtitle": "Flight change, car rental, tourist office",
-   "duration": 1155,
-   "audio": "audio/ep15.mp3",
-   "transcript": "transcripts/ep15.json",
-   "sizeMb": 9.2
-  },
-  {
-   "id": "ep16",
-   "title": "Episode 16",
-   "subtitle": "IT helpdesk, online return, missing delivery",
-   "duration": 1219,
-   "audio": "audio/ep16.mp3",
-   "transcript": "transcripts/ep16.json",
-   "sizeMb": 9.8
-  },
-  {
-   "id": "ep17",
-   "title": "Episode 17",
-   "subtitle": "Movies, the news, friendly debate",
-   "duration": 1227,
-   "audio": "audio/ep17.mp3",
-   "transcript": "transcripts/ep17.json",
-   "sizeMb": 9.8
-  },
-  {
-   "id": "ep18",
-   "title": "Episode 18",
-   "subtitle": "Conference, elevator pitch, follow-up",
-   "duration": 1187,
-   "audio": "audio/ep18.mp3",
-   "transcript": "transcripts/ep18.json",
-   "sizeMb": 9.5
-  },
-  {
-   "id": "ep19",
-   "title": "Episode 19",
-   "subtitle": "Storytelling, restaurant complaint, final challenge",
-   "duration": 1126,
-   "audio": "audio/ep19.mp3",
-   "transcript": "transcripts/ep19.json",
-   "sizeMb": 9.0
-  }
- ]
+  "version": 1,
+  "series": "Everyday English Talk",
+  "episodes": [
+    {
+      "id": "ep1",
+      "title": "Episode 1",
+      "subtitle": "Coffee shop, train station, office",
+      "duration": 1164,
+      "audio": "audio/ep1.mp3",
+      "transcript": "transcripts/ep1.json",
+      "sizeMb": 9.3
+    },
+    {
+      "id": "ep2",
+      "title": "Episode 2",
+      "subtitle": "Meeting, phone call, restaurant",
+      "duration": 1277,
+      "audio": "audio/ep2.mp3",
+      "transcript": "transcripts/ep2.json",
+      "sizeMb": 10.2
+    },
+    {
+      "id": "ep3",
+      "title": "Episode 3",
+      "subtitle": "Airport, hotel, directions",
+      "duration": 1155,
+      "audio": "audio/ep3.mp3",
+      "transcript": "transcripts/ep3.json",
+      "sizeMb": 9.2
+    },
+    {
+      "id": "ep4",
+      "title": "Episode 4",
+      "subtitle": "Presentation, weekend chat, shopping",
+      "duration": 1242,
+      "audio": "audio/ep4.mp3",
+      "transcript": "transcripts/ep4.json",
+      "sizeMb": 9.9
+    },
+    {
+      "id": "ep5",
+      "title": "Episode 5",
+      "subtitle": "Negotiation, pharmacy, appointment",
+      "duration": 1208,
+      "audio": "audio/ep5.mp3",
+      "transcript": "transcripts/ep5.json",
+      "sizeMb": 9.7
+    },
+    {
+      "id": "ep6",
+      "title": "Episode 6",
+      "subtitle": "Job interview, new neighbor, video call",
+      "duration": 1258,
+      "audio": "audio/ep6.mp3",
+      "transcript": "transcripts/ep6.json",
+      "sizeMb": 10.1
+    },
+    {
+      "id": "ep7",
+      "title": "Episode 7",
+      "subtitle": "Doctor, lost luggage, car trouble",
+      "duration": 1290,
+      "audio": "audio/ep7.mp3",
+      "transcript": "transcripts/ep7.json",
+      "sizeMb": 10.3
+    },
+    {
+      "id": "ep8",
+      "title": "Episode 8",
+      "subtitle": "Bank, hair salon, customer service",
+      "duration": 1192,
+      "audio": "audio/ep8.mp3",
+      "transcript": "transcripts/ep8.json",
+      "sizeMb": 9.5
+    },
+    {
+      "id": "ep9",
+      "title": "Episode 9",
+      "subtitle": "Apartment, party small talk, making plans",
+      "duration": 1159,
+      "audio": "audio/ep9.mp3",
+      "transcript": "transcripts/ep9.json",
+      "sizeMb": 9.3
+    },
+    {
+      "id": "ep10",
+      "title": "Episode 10",
+      "subtitle": "Scheduling, email follow-up, asking for help",
+      "duration": 1139,
+      "audio": "audio/ep10.mp3",
+      "transcript": "transcripts/ep10.json",
+      "sizeMb": 9.1
+    },
+    {
+      "id": "ep11",
+      "title": "Episode 11",
+      "subtitle": "Opening, disagreeing, summarizing",
+      "duration": 1137,
+      "audio": "audio/ep11.mp3",
+      "transcript": "transcripts/ep11.json",
+      "sizeMb": 9.1
+    },
+    {
+      "id": "ep12",
+      "title": "Episode 12",
+      "subtitle": "Train ticket, taxi, delay",
+      "duration": 1084,
+      "audio": "audio/ep12.mp3",
+      "transcript": "transcripts/ep12.json",
+      "sizeMb": 8.7
+    },
+    {
+      "id": "ep13",
+      "title": "Episode 13",
+      "subtitle": "Gym, healthy habits, booking a table",
+      "duration": 1131,
+      "audio": "audio/ep13.mp3",
+      "transcript": "transcripts/ep13.json",
+      "sizeMb": 9.1
+    },
+    {
+      "id": "ep14",
+      "title": "Episode 14",
+      "subtitle": "Giving, receiving feedback, promotion",
+      "duration": 1161,
+      "audio": "audio/ep14.mp3",
+      "transcript": "transcripts/ep14.json",
+      "sizeMb": 9.3
+    },
+    {
+      "id": "ep15",
+      "title": "Episode 15",
+      "subtitle": "Flight change, car rental, tourist office",
+      "duration": 1155,
+      "audio": "audio/ep15.mp3",
+      "transcript": "transcripts/ep15.json",
+      "sizeMb": 9.2
+    },
+    {
+      "id": "ep16",
+      "title": "Episode 16",
+      "subtitle": "IT helpdesk, online return, missing delivery",
+      "duration": 1219,
+      "audio": "audio/ep16.mp3",
+      "transcript": "transcripts/ep16.json",
+      "sizeMb": 9.8
+    },
+    {
+      "id": "ep17",
+      "title": "Episode 17",
+      "subtitle": "Movies, the news, friendly debate",
+      "duration": 1227,
+      "audio": "audio/ep17.mp3",
+      "transcript": "transcripts/ep17.json",
+      "sizeMb": 9.8
+    },
+    {
+      "id": "ep18",
+      "title": "Episode 18",
+      "subtitle": "Conference, elevator pitch, follow-up",
+      "duration": 1187,
+      "audio": "audio/ep18.mp3",
+      "transcript": "transcripts/ep18.json",
+      "sizeMb": 9.5
+    },
+    {
+      "id": "ep19",
+      "title": "Episode 19",
+      "subtitle": "Storytelling, restaurant complaint, final challenge",
+      "duration": 1126,
+      "audio": "audio/ep19.mp3",
+      "transcript": "transcripts/ep19.json",
+      "sizeMb": 9.0
+    },
+    {
+      "id": "ep20",
+      "title": "Episode 20",
+      "subtitle": "Job search, phone screening, interview follow-up",
+      "duration": 1200,
+      "audio": "audio/ep20.mp3",
+      "transcript": "transcripts/ep20.json",
+      "sizeMb": 9.6
+    },
+    {
+      "id": "ep21",
+      "title": "Episode 21",
+      "subtitle": "Presentation opening, charts, Q&A",
+      "duration": 1213,
+      "audio": "audio/ep21.mp3",
+      "transcript": "transcripts/ep21.json",
+      "sizeMb": 9.7
+    },
+    {
+      "id": "ep22",
+      "title": "Episode 22",
+      "subtitle": "Plumber, repair request, noisy neighbor",
+      "duration": 1145,
+      "audio": "audio/ep22.mp3",
+      "transcript": "transcripts/ep22.json",
+      "sizeMb": 9.2
+    },
+    {
+      "id": "ep23",
+      "title": "Episode 23",
+      "subtitle": "Phone shop, furniture, delivery",
+      "duration": 1160,
+      "audio": "audio/ep23.mp3",
+      "transcript": "transcripts/ep23.json",
+      "sizeMb": 9.3
+    },
+    {
+      "id": "ep24",
+      "title": "Episode 24",
+      "subtitle": "Comforting, apologizing, congratulating",
+      "duration": 1100,
+      "audio": "audio/ep24.mp3",
+      "transcript": "transcripts/ep24.json",
+      "sizeMb": 8.8
+    },
+    {
+      "id": "ep25",
+      "title": "Episode 25",
+      "subtitle": "Client complaint, client call, client email",
+      "duration": 1210,
+      "audio": "audio/ep25.mp3",
+      "transcript": "transcripts/ep25.json",
+      "sizeMb": 9.7
+    },
+    {
+      "id": "ep26",
+      "title": "Episode 26",
+      "subtitle": "Takeaway, cooking together, grocery shopping",
+      "duration": 1157,
+      "audio": "audio/ep26.mp3",
+      "transcript": "transcripts/ep26.json",
+      "sizeMb": 9.3
+    },
+    {
+      "id": "ep27",
+      "title": "Episode 27",
+      "subtitle": "Extension request, study group, enrolling",
+      "duration": 1171,
+      "audio": "audio/ep27.mp3",
+      "transcript": "transcripts/ep27.json",
+      "sizeMb": 9.4
+    },
+    {
+      "id": "ep28",
+      "title": "Episode 28",
+      "subtitle": "Hotel check-in, client dinner, expenses",
+      "duration": 1180,
+      "audio": "audio/ep28.mp3",
+      "transcript": "transcripts/ep28.json",
+      "sizeMb": 9.4
+    },
+    {
+      "id": "ep29",
+      "title": "Episode 29",
+      "subtitle": "Toast, handover, farewell speech",
+      "duration": 1182,
+      "audio": "audio/ep29.mp3",
+      "transcript": "transcripts/ep29.json",
+      "sizeMb": 9.5
+    }
+  ]
 }
