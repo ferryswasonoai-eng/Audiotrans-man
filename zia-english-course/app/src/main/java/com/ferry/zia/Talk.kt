@@ -1,9 +1,7 @@
 package com.ferry.zia
 
-import android.app.Activity
-import android.content.ActivityNotFoundException
-import android.content.Intent
-import android.speech.RecognizerIntent
+import android.Manifest
+import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -17,18 +15,30 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
+import kotlin.coroutines.resume
 
 // ---------- Klien proxy AI (Cloudflare Worker -> Gemini; tidak ada API key di app) ----------
 
@@ -80,6 +90,7 @@ data class Persona(
     val blurb: String,
     val role: String,
     val greeting: String,
+    val cast: Cast,
 )
 
 val personas = listOf(
@@ -87,16 +98,19 @@ val personas = listOf(
         "Mimi", "🐱", "Guru sabar · obrolan sehari-hari",
         "a patient, cheerful teacher who chats about daily life",
         "Hello! I am Mimi. How are you today?",
+        Cast.Sarah,
     ),
     Persona(
         "Bruno", "🐶", "Teman santai · hobi, makanan, liburan",
         "a relaxed, energetic friend who loves talking about hobbies, food and travel",
         "Hey! I am Bruno. What do you like to do in your free time?",
+        Cast.Mike,
     ),
     Persona(
         "Max", "🐕", "Role-play · pelayan kafe",
         "a friendly waiter at Paws Cafe; role-play taking the learner's order and help them order politely",
         "Welcome to Paws Cafe! My name is Max. What would you like to order?",
+        Cast.George,
     ),
 )
 
@@ -127,7 +141,7 @@ data class Msg(val role: String, val text: String, val tip: String? = null)
 // ---------- Layar ----------
 
 @Composable
-fun TalkScreen(speaker: Speaker, settings: AppSettings, onBack: () -> Unit) {
+fun TalkScreen(speaker: Speaker, voice: NaturalVoice, settings: AppSettings, onBack: () -> Unit) {
     val scope = rememberCoroutineScope()
     var persona by remember { mutableStateOf(personas[0]) }
     val msgs = remember(persona) { mutableStateListOf(Msg("assistant", persona.greeting)) }
@@ -137,8 +151,43 @@ fun TalkScreen(speaker: Speaker, settings: AppSettings, onBack: () -> Unit) {
     var muted by remember { mutableStateOf(false) }
     val listState = rememberLazyListState()
 
-    DisposableEffect(Unit) { onDispose { speaker.stop() } }
-    LaunchedEffect(persona) { speaker.say(persona.greeting, voice = charOf(persona.name).voice) }
+    // ---- Suara: Kokoro di HP bila paketnya ada, selain itu TTS bawaan Android ----
+    var natural by remember { mutableStateOf(settings.naturalVoice) }
+    var speaking by remember { mutableStateOf(false) }
+    val speakJob = remember { mutableStateOf<Job?>(null) }
+
+    fun hush() {
+        speakJob.value?.cancel()
+        speakJob.value = null
+        speaker.stop()
+        speaking = false
+    }
+
+    fun speak(text: String, p: Persona) {
+        hush()
+        if (muted) return
+        speaking = true
+        speakJob.value = scope.launch {
+            var done = false
+            if (natural && voice.state is VoiceState.Ready) {
+                done = try {
+                    voice.speak(text, p.cast)
+                    true
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Throwable) { // termasuk UnsatisfiedLinkError / kehabisan memori saat memuat model
+                    error = "Suara natural gagal diputar, memakai suara HP."
+                    false
+                }
+            }
+            if (!done) speaker.sayAndWait(text, charOf(p.name).voice)
+            speaking = false // tidak tercapai bila dibatalkan; hush() yang mengurusnya
+        }
+    }
+
+    LaunchedEffect(persona) { speak(persona.greeting, persona) }
+    DisposableEffect(Unit) { onDispose { hush(); voice.unload() } }
+
     // Transkrip bergulir otomatis ke pesan terbaru (dan indikator mengetik).
     LaunchedEffect(msgs.size, busy) {
         val last = msgs.size - 1 + (if (busy) 1 else 0)
@@ -152,6 +201,7 @@ fun TalkScreen(speaker: Speaker, settings: AppSettings, onBack: () -> Unit) {
         val list = msgs
         list.add(Msg("user", t))
         input = ""
+        hush()
         busy = true
         error = null
         val turns = list.drop(1).map { it.role to it.text }
@@ -160,7 +210,7 @@ fun TalkScreen(speaker: Speaker, settings: AppSettings, onBack: () -> Unit) {
                 .onSuccess { raw ->
                     val (main, tip) = splitTip(raw)
                     list.add(Msg("assistant", main, tip))
-                    if (!muted) speaker.say(main, voice = charOf(p.name).voice)
+                    speak(main, p)
                 }
                 .onFailure {
                     list.removeAt(list.lastIndex)
@@ -171,27 +221,60 @@ fun TalkScreen(speaker: Speaker, settings: AppSettings, onBack: () -> Unit) {
         }
     }
 
-    val micLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
-        val said = r.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
-        if (r.resultCode == Activity.RESULT_OK && !said.isNullOrBlank()) send(said)
+    // ---- Mic siaga: mendengarkan otomatis setiap kali giliran pengguna ----
+    val ctx = LocalContext.current
+    val view = LocalView.current
+    val owner = LocalLifecycleOwner.current
+    val currentSend by rememberUpdatedState(::send)
+    val ears = remember { HandsFree(ctx.applicationContext) { currentSend(it) } }
+    var micOn by remember { mutableStateOf(true) }
+    var granted by remember {
+        mutableStateOf(ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
+    }
+    var resumed by remember { mutableStateOf(owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
+    var typing by remember { mutableStateOf(false) }
+
+    val askMic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        granted = ok
+        micOn = ok
+    }
+    LaunchedEffect(Unit) { if (!granted && ears.available) askMic.launch(Manifest.permission.RECORD_AUDIO) }
+
+    DisposableEffect(owner) {
+        val o = LifecycleEventObserver { _, e ->
+            when (e) {
+                Lifecycle.Event.ON_RESUME -> {
+                    resumed = true
+                    granted = ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+                }
+                Lifecycle.Event.ON_PAUSE -> { resumed = false; ears.stop() }
+                Lifecycle.Event.ON_STOP -> hush()
+                else -> {}
+            }
+        }
+        owner.lifecycle.addObserver(o)
+        view.keepScreenOn = true
+        onDispose {
+            owner.lifecycle.removeObserver(o)
+            view.keepScreenOn = false
+            ears.stop()
+        }
     }
 
-    fun listen() {
-        speaker.stop()
-        val i = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-            .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-GB")
-            .putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak English…")
-        try {
-            micLauncher.launch(i)
-        } catch (e: ActivityNotFoundException) {
-            error = "Pengenal suara (Google) tidak ditemukan di HP ini. Ketik pesan saja."
+    // Tidak mendengarkan saat AI berpikir/bicara (agar suaranya sendiri tidak terekam) atau saat mengetik.
+    val listening = micOn && granted && resumed && ears.available && !busy && !speaking && !(typing && input.isNotBlank())
+    LaunchedEffect(listening) {
+        if (listening) {
+            delay(250)
+            ears.start()
+        } else {
+            ears.stop()
         }
     }
 
     Column(Modifier.fillMaxSize()) {
         TopBar("💬 Talk with AI", onBack) {
-            TextButton(onClick = { muted = !muted; if (muted) speaker.stop() }) {
+            TextButton(onClick = { muted = !muted; if (muted) hush() }) {
                 Text(if (muted) "🔇" else "🔊", fontSize = 20.sp)
             }
         }
@@ -208,9 +291,11 @@ fun TalkScreen(speaker: Speaker, settings: AppSettings, onBack: () -> Unit) {
         }
         Text(persona.blurb, fontSize = 13.sp, color = DuoSub, modifier = Modifier.padding(horizontal = 16.dp))
         Text(
-            "Percakapan diproses AI (Google Gemini) lewat server Zia. Jangan kirim data pribadi.",
+            "Percakapan diproses AI (Google Gemini) lewat server Zia. Mic aktif selama layar ini terbuka; ucapan dikenali layanan suara HP. Jangan sebut data pribadi.",
             fontSize = 11.sp, color = Color.Gray, modifier = Modifier.padding(horizontal = 16.dp),
         )
+
+        VoiceCard(voice, natural) { natural = it; settings.naturalVoice = it }
 
         LazyColumn(
             Modifier.weight(1f),
@@ -248,20 +333,81 @@ fun TalkScreen(speaker: Speaker, settings: AppSettings, onBack: () -> Unit) {
         }
 
         error?.let { Text(it, color = Bad, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 16.dp)) }
+        Text(
+            when {
+                !ears.available -> "Pengenal suara tidak ada di HP ini. Ketik pesan saja."
+                speaking -> "🔊 ${persona.name} sedang bicara. Ketuk ✋ untuk memotong."
+                busy -> "⏳ ${persona.name} sedang berpikir…"
+                !granted -> "Ketuk 🎤 untuk mengizinkan mikrofon."
+                !micOn -> "Mic mati. Ketuk 🎤 untuk menyalakan."
+                ears.partial.isNotBlank() -> "🎙️ ${ears.partial}"
+                ears.problem != null -> ears.problem.orEmpty()
+                listening -> "🎙️ Mendengarkan… langsung bicara saja."
+                else -> "Mic dijeda."
+            },
+            fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 2,
+            color = if (listening) DuoGreenDark else DuoSub,
+            modifier = Modifier.padding(horizontal = 16.dp),
+        )
         Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            DuoButton(onClick = { listen() }, enabled = !busy, kind = DuoKind.Blue, contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)) {
-                Text("🎤", fontSize = 20.sp)
-            }
+            DuoButton(
+                onClick = {
+                    when {
+                        speaking -> hush() // potong AI, langsung giliran pengguna
+                        !granted -> askMic.launch(Manifest.permission.RECORD_AUDIO)
+                        else -> micOn = !micOn
+                    }
+                },
+                enabled = ears.available,
+                kind = if (micOn && granted) DuoKind.Green else DuoKind.Outline,
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+            ) { Text(if (speaking) "✋" else "🎤", fontSize = 20.sp) }
             OutlinedTextField(
                 value = input, onValueChange = { input = it },
-                modifier = Modifier.weight(1f).padding(horizontal = 6.dp),
-                placeholder = { Text("Type or tap 🎤 to speak") },
+                modifier = Modifier.weight(1f).padding(horizontal = 6.dp).onFocusChanged { typing = it.isFocused },
+                placeholder = { Text("Speak, or type here") },
                 maxLines = 3,
                 shape = RoundedCornerShape(16.dp),
             )
             DuoButton(onClick = { send(input) }, enabled = !busy && input.isNotBlank(), contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)) {
                 Text("SEND")
             }
+        }
+    }
+}
+
+/** TTS Android sebagai fungsi suspend: selesai saat ucapan habis. */
+private suspend fun Speaker.sayAndWait(text: String, v: Voice) = suspendCancellableCoroutine { c ->
+    playSequence(listOf(text to v), onLine = {}, onEnd = { if (c.isActive) c.resume(Unit) })
+}
+
+/** Unduh paket suara natural (sekali), atau pilih suara bila sudah terpasang. */
+@Composable
+private fun VoiceCard(voice: NaturalVoice, natural: Boolean, onNatural: (Boolean) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        val st = voice.state
+        Text(
+            when (st) {
+                VoiceState.Missing -> "Suara natural (seperti Audiotransman). Unduh sekali, ±113 MB."
+                is VoiceState.Downloading -> "Mengunduh suara natural… ${st.pct}%"
+                VoiceState.Installing -> "Memasang suara natural…"
+                VoiceState.Ready -> if (natural) "Suara natural aktif" else "Suara HP aktif (lebih cepat)"
+                is VoiceState.Error -> st.msg
+            },
+            fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+            color = if (st is VoiceState.Error) Bad else DuoText,
+            modifier = Modifier.weight(1f).padding(end = 8.dp),
+        )
+        when (st) {
+            VoiceState.Missing, is VoiceState.Error -> DuoButton(
+                onClick = { voice.download() }, kind = DuoKind.Green,
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+            ) { Text(if (st is VoiceState.Error) "COBA LAGI" else "UNDUH") }
+            VoiceState.Ready -> Switch(checked = natural, onCheckedChange = onNatural)
+            else -> CircularProgressIndicator(Modifier.size(24.dp), color = DuoGreen)
         }
     }
 }

@@ -50,7 +50,11 @@ Tiap step: **Vocabulary** (kartu + suara) → **Dialogue** (shadowing) → **Qui
 - **Zia FM Radio**: segmen siaran (berita pagi, memasak, wawancara). Teks disembunyikan secara default untuk latihan mendengarkan, ada mode putar pelan, lalu soal mendengarkan.
 
 ### Talk with AI (suara)
-Ngobrol dengan Mimi (guru sabar), Bruno (teman santai), atau Max (role-play pelayan kafe). Bicara lewat mikrofon (pengenal suara Google bawaan Android) atau ketik; balasan dibacakan dengan suara karakter, kesalahan grammar dikoreksi lewat baris 💡 *Tip*.
+Ngobrol dengan Mimi (guru sabar), Bruno (teman santai), atau Max (role-play pelayan kafe). Kesalahan grammar dikoreksi lewat baris 💡 *Tip*.
+
+- **Mic siaga (hands-free)**: setelah izin mikrofon diberikan, app langsung mendengarkan setiap giliran pengguna, tanpa menekan tombol. Mic berhenti saat AI berpikir/bicara dan saat layar ditutup. Ketuk ✋ untuk memotong AI, 🎤 untuk mematikan mic.
+- **Suara natural**: model Kokoro v1.0 berjalan di HP, dengan suara yang sama seperti pemeran Audiotransman: Mimi = Sarah (`af_heart`), Bruno = Mike (`am_michael`), Max = George (`bm_george`). Paket ±113 MB diunduh sekali dari pre-release `zia-voice` (dibuat workflow `voice-zia.yml`). Tanpa paket itu, app memakai TTS bawaan Android.
+- Lisensi: sherpa-onnx dan Kokoro Apache-2.0; pustaka native sherpa-onnx memuat espeak-ng (GPL-3.0). Tinjau kewajiban GPL sebelum mendistribusikan app secara tertutup/komersial.
 
 - Tidak perlu API key di HP. App memanggil **proxy Cloudflare Worker** (`worker/`) yang menyimpan key Gemini sebagai secret dan membatasi laju per perangkat, per IP, dan global agar kuota gratis tidak habis. Percakapan dikirim ke Google Gemini lewat proxy itu.
 - Model utama `gemini-flash-lite-latest` (cepat) dengan cadangan `gemini-flash-latest`, diatur lewat variabel `GEMINI_MODEL` dan `GEMINI_FALLBACK` di Worker. Balasan biasanya 2–12 detik (tergantung beban Gemini). Ketersediaan paket gratis Gemini bergantung model dan bisa berubah; cek https://ai.google.dev/gemini-api/docs/pricing.

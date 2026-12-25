@@ -38,6 +38,7 @@ fun App() {
     val progress = remember { Progress(ctx) }
     val settings = remember { AppSettings(ctx) }
     val speaker = remember { Speaker(ctx) }
+    val voice = remember { NaturalVoice(ctx, scope) }
     val upd = remember { UpdateController(ctx, scope) }
     DisposableEffect(Unit) { onDispose { speaker.shutdown() } }
     LaunchedEffect(Unit) { upd.check() } // cek pembaruan otomatis saat app dibuka
@@ -87,7 +88,7 @@ fun App() {
             RadioScreen(r, speaker, progress, onBack = { tick++; route = "stories" })
         }
 
-        route == "talk" -> TalkScreen(speaker, settings, onBack = { route = "home" })
+        route == "talk" -> TalkScreen(speaker, voice, settings, onBack = { route = "home" })
 
         else -> route = "home"
     }
