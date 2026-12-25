@@ -56,8 +56,11 @@ class UpdateController(private val ctx: Context, private val scope: CoroutineSco
         }
     }
 
+    private var pendingInfo: UpdateInfo? = null
+
     fun update() {
         val info = (state as? UpdState.Available)?.info ?: return
+        pendingInfo = info
         if (!ctx.packageManager.canRequestPackageInstalls()) {
             ctx.startActivity(
                 Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${ctx.packageName}"))
@@ -84,7 +87,11 @@ class UpdateController(private val ctx: Context, private val scope: CoroutineSco
 
     /** Dipanggil saat user kembali dari layar izin "pasang aplikasi tidak dikenal". */
     fun afterPermission() {
-        if (state is UpdState.NeedPermission && ctx.packageManager.canRequestPackageInstalls()) check()
+        val info = pendingInfo ?: return
+        if (state is UpdState.NeedPermission && ctx.packageManager.canRequestPackageInstalls()) {
+            state = UpdState.Available(info)
+            update()
+        }
     }
 
     private fun open(url: String): HttpURLConnection =

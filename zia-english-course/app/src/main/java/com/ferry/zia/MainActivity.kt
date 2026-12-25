@@ -1,5 +1,6 @@
 package com.ferry.zia
 
+import android.app.Activity
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -13,19 +14,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme(
-                colorScheme = lightColorScheme(
-                    primary = DuoGreen, onPrimary = Color.White,
-                    secondary = DuoBlue, background = Color.White, surface = Color.White,
-                    onBackground = DuoText, onSurface = DuoText,
-                ),
-                typography = ziaTypography(),
-            ) {
+            ZiaTheme {
                 Surface(Modifier.fillMaxSize()) { App() }
             }
         }
@@ -48,6 +44,15 @@ fun App() {
 
     var route by rememberSaveable { mutableStateOf("home") }
     var tick by remember { mutableStateOf(0) } // paksa recompose daftar setelah skor tersimpan
+
+    // Status bar: navy di beranda (latar biru), putih di layar lain.
+    val view = LocalView.current
+    SideEffect {
+        val w = (view.context as? Activity)?.window ?: return@SideEffect
+        val home = route == "home"
+        w.statusBarColor = if (home) 0xFF0F4378.toInt() else android.graphics.Color.WHITE
+        WindowCompat.getInsetsController(w, view).isAppearanceLightStatusBars = !home
+    }
 
     BackHandler(enabled = route != "home") {
         speaker.stop()

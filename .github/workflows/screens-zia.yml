@@ -1,0 +1,42 @@
+name: Zia Screenshots
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/zia-preview-**"]
+    paths: ["zia-english-course/**", ".github/workflows/screens-zia.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: zia-english-course
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Render screens (Robolectric)
+        run: gradle --no-daemon testDebugUnitTest --tests com.ferry.zia.ScreenshotTest
+      - name: Publish screenshots to pre-release zia-preview
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l app/build/screens || exit 0
+          gh release view zia-preview >/dev/null 2>&1 || gh release create zia-preview --prerelease --target main \
+            --title "Zia preview screens" --notes "Tangkapan layar otomatis (bukan rilis APK)."
+          gh release upload zia-preview app/build/screens/*.png --clobber
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zia-screens
+          path: zia-english-course/app/build/screens/*.png
