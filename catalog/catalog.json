@@ -129,6 +129,42 @@
    "sizeMb": 9.3
   },
   {
+   "id": "ep15",
+   "title": "Episode 15",
+   "subtitle": "Flight change, car rental, tourist office",
+   "duration": 1155,
+   "audio": "audio/ep15.mp3",
+   "transcript": "transcripts/ep15.json",
+   "sizeMb": 9.2
+  },
+  {
+   "id": "ep16",
+   "title": "Episode 16",
+   "subtitle": "IT helpdesk, online return, missing delivery",
+   "duration": 1219,
+   "audio": "audio/ep16.mp3",
+   "transcript": "transcripts/ep16.json",
+   "sizeMb": 9.8
+  },
+  {
+   "id": "ep17",
+   "title": "Episode 17",
+   "subtitle": "Movies, the news, friendly debate",
+   "duration": 1227,
+   "audio": "audio/ep17.mp3",
+   "transcript": "transcripts/ep17.json",
+   "sizeMb": 9.8
+  },
+  {
+   "id": "ep18",
+   "title": "Episode 18",
+   "subtitle": "Conference, elevator pitch, follow-up",
+   "duration": 1187,
+   "audio": "audio/ep18.mp3",
+   "transcript": "transcripts/ep18.json",
+   "sizeMb": 9.5
+  },
+  {
    "id": "ep19",
    "title": "Episode 19",
    "subtitle": "Storytelling, restaurant complaint, final challenge",
