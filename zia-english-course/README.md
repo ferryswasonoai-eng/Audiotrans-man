@@ -1,10 +1,10 @@
 # Zia English Course
 
-Aplikasi Android belajar bahasa Inggris untuk pemula (A1 → B2), terinspirasi format kursus BBC Learning English. Seluruh materi ditulis sendiri (bukan salinan konten BBC).
+Aplikasi Android belajar bahasa Inggris untuk pemula (A1 → C1), terinspirasi format kursus BBC Learning English. Seluruh materi ditulis sendiri (bukan salinan konten BBC).
 
 ## Fitur
 
-### 35 Step kursus
+### 130 Step kursus
 | Step | Topik | Tata bahasa |
 |---|---|---|
 | 1 | Greetings & Introductions | Sapaan, *my name is* |
@@ -42,6 +42,101 @@ Aplikasi Android belajar bahasa Inggris untuk pemula (A1 → B2), terinspirasi f
 | 33 | Meetings & Minutes | agenda, kuorum, *motion*, notulen |
 | 34 | Presentations & Trends | *increase, peak, in conclusion* |
 | 35 | Opinions & Polite Disagreement | *I see your point, but…*, kompromi |
+| 36 | Past Perfect | Peristiwa yang lebih dulu terjadi: had + V3 |
+| 37 | Past Continuous & Interruptions | Kejadian yang sedang berlangsung lalu terpotong: was/were + -ing |
+| 38 | Used to & Get Used to | Kebiasaan lama dan proses terbiasa |
+| 39 | Gerund or Infinitive | Memilih -ing atau to + verb setelah kata kerja |
+| 40 | Question Tags | Memastikan informasi: isn't it?, don't you? |
+| 41 | Making Deductions | Menyimpulkan: must be, might be, can't be |
+| 42 | A, An, The or Nothing | Memakai artikel dengan tepat |
+| 43 | Quantifiers | Jumlah: few, a few, little, a little, plenty of |
+| 44 | Linking: Contrast & Result | although, despite, therefore, as a result |
+| 45 | Future Continuous & Perfect | will be doing dan will have done |
+| 46 | Indirect Questions | Bertanya lebih sopan: Could you tell me where ...? |
+| 47 | Have Something Done | Menyuruh/membayar orang lain melakukannya |
+| 48 | Strong Adjectives, -ed & -ing | bored/boring, exhausted, furious |
+| 49 | Prefixes | Awalan: un-, dis-, mis-, over-, re- |
+| 50 | Suffixes & Word Families | Akhiran: -tion, -ment, -ness, -able, -less |
+| 51 | Make, Do, Take, Have | Kolokasi yang sering tertukar |
+| 52 | Everyday Phrasal Verbs | run out of, give up, turn up, sort out |
+| 53 | People & Relationships | get on with, rely on, let down |
+| 54 | Everyday Idioms | Ungkapan: a piece of cake, once in a blue moon |
+| 55 | Dependent Prepositions | good at, depend on, responsible for |
+| 56 | So, Such, Too, Enough | Menyatakan tingkat dan akibatnya |
+| 57 | Money & Banking | Menabung, meminjam, dan bertransaksi |
+| 58 | Seeing a Specialist | Menjelaskan gejala dan perawatan |
+| 59 | The Environment | Polusi, energi, dan daur ulang |
+| 60 | Technology & the Internet | Perangkat, aplikasi, dan masalah teknis |
+| 61 | Education & Learning | Kuliah, tugas, dan nilai |
+| 62 | News & Media | Berita, sumber, dan hoaks |
+| 63 | Cooking & Recipes | Memberi instruksi memasak |
+| 64 | Renting a Home | Sewa, deposit, dan pemilik rumah |
+| 65 | Travel Problems | Menangani masalah saat bepergian |
+| 66 | Job Interviews | Menjawab pertanyaan wawancara kerja |
+| 67 | CV & Cover Letter | Menulis riwayat hidup dan surat lamaran |
+| 68 | Handling Complaints | Menanggapi keluhan pelanggan |
+| 69 | Video Conferences | Rapat daring yang lancar |
+| 70 | Negotiation Basics | Tawar-menawar dan mencapai kesepakatan |
+| 71 | Inversion for Emphasis | Never have I ..., Not only did ... |
+| 72 | Cleft Sentences | Menonjolkan informasi: It was ... that, What I need is ... |
+| 73 | Mixed Conditionals | Masa lalu yang berakibat sekarang, dan sebaliknya |
+| 74 | Participle Clauses | Meringkas kalimat: Having finished ..., Built in ... |
+| 75 | Advanced Passives | He is said to be ..., It is believed that ... |
+| 76 | The Subjunctive | Saran dan tuntutan formal: I suggest that he be ... |
+| 77 | Hedging | Berhati-hati dalam menyatakan klaim |
+| 78 | Nominalisation | Mengubah kata kerja menjadi benda untuk gaya formal |
+| 79 | Ellipsis & Substitution | Menghindari pengulangan: so do I, I hope not, one |
+| 80 | Future in the Past | Rencana yang (tidak) terjadi: was going to, was about to |
+| 81 | Unreal Past: wish, would rather, it's time | Bentuk lampau untuk hal yang tidak nyata |
+| 82 | Modals in the Past | needn't have, must have, can't have |
+| 83 | Reporting Verbs | admit, deny, accuse, urge, warn |
+| 84 | Advanced Linkers | notwithstanding, provided that, in light of |
+| 85 | Intensifiers & Emphasis | utterly, highly, by far, the very |
+| 86 | Binomials | Pasangan kata tetap: safe and sound, pros and cons |
+| 87 | Idioms at Work | Ungkapan kantor: get the ball rolling, think outside the box |
+| 88 | Idioms of Time & Money | in the nick of time, break even |
+| 89 | Advanced Phrasal Verbs | bring about, phase out, account for |
+| 90 | Confusing Words | affect/effect, rise/raise, principal/principle |
+| 91 | Tricky Words for Indonesians | Kata mirip yang artinya berbeda |
+| 92 | Formal vs Informal | Memilih ragam bahasa yang tepat |
+| 93 | Networking & Small Talk | Membuka dan menutup percakapan profesional |
+| 94 | Telling a Story | Membangun cerita yang menarik |
+| 95 | Debating | Berargumen dan membantah |
+| 96 | Persuasion | Meyakinkan orang dengan sopan |
+| 97 | Giving Feedback | Umpan balik yang membangun |
+| 98 | Diplomatic Language | Menyampaikan hal sulit dengan halus |
+| 99 | Crisis Communication | Berkomunikasi saat krisis |
+| 100 | Public Speaking | Membuka, menata, dan menutup pidato |
+| 101 | Corporate Governance | Istilah tata kelola perusahaan |
+| 102 | The Boardroom | Dewan, komite, dan keputusan |
+| 103 | The General Meeting | Rapat umum pemegang saham |
+| 104 | Shares & Dividends | Saham, dividen, dan investor |
+| 105 | Disclosure & Transparency | Keterbukaan informasi |
+| 106 | Compliance | Kepatuhan terhadap aturan |
+| 107 | Risk Management | Mengidentifikasi dan mengurangi risiko |
+| 108 | Internal Audit | Temuan, bukti, dan tindak lanjut |
+| 109 | Contracts | Memahami istilah kontrak |
+| 110 | Legal English | shall, hereby, pursuant to, in the event of |
+| 111 | Financial Statements | Neraca, laba rugi, dan arus kas |
+| 112 | Budgets & Forecasts | Anggaran, perkiraan, dan selisih |
+| 113 | Strategy | Visi, sasaran, dan keunggulan bersaing |
+| 114 | Mergers & Acquisitions | Penggabungan dan pengambilalihan |
+| 115 | Project Management | Lingkup, tahapan, dan hambatan |
+| 116 | Digital Transformation | Otomasi, proses, dan adopsi |
+| 117 | Cybersecurity | Phishing, kata sandi, dan kebocoran data |
+| 118 | Data & Analytics | Membaca dan menjelaskan data |
+| 119 | Artificial Intelligence | Berbicara tentang AI di tempat kerja |
+| 120 | Telecommunications | Jaringan, cakupan, dan pelanggan |
+| 121 | Marketing | Merek, kampanye, dan audiens sasaran |
+| 122 | Sales & Customers | Prospek, penutupan, dan loyalitas |
+| 123 | HR & Talent | Rekrutmen, evaluasi, dan pengembangan |
+| 124 | Leadership | Memimpin, mendelegasikan, dan memotivasi |
+| 125 | Managing Change | Menghadapi penolakan dan perubahan |
+| 126 | Ethics & Anti-Bribery | Integritas, gratifikasi, dan pelaporan |
+| 127 | Sustainability & ESG | Lingkungan, sosial, dan tata kelola |
+| 128 | Press & Media Relations | Siaran pers dan wawancara |
+| 129 | International Business Culture | Etiket lintas budaya |
+| 130 | Grand Review | Ulangan akhir: tata bahasa dan kosakata Step 36–129 |
 
 Tiap step: **Vocabulary** (kartu + suara) → **Dialogue** (shadowing) → **Quiz** 5 soal. Lulus bila ≥ 3 benar; step berikutnya terbuka.
 

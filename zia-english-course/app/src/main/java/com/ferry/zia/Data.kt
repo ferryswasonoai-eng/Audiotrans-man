@@ -15,7 +15,7 @@ data class Lesson(
 
 const val PASS_MARK = 3
 
-val lessons = listOf(
+private val lessons1to35 = listOf(
     Lesson(
         1, "👋", "Greetings & Introductions", "Menyapa dan memperkenalkan diri",
         vocab = listOf(
@@ -982,3 +982,7 @@ val lessons = listOf(
         ),
     ),
 )
+
+/** Progres disimpan per nomor step: step baru hanya boleh ditambahkan di akhir. */
+val lessons: List<Lesson> =
+    lessons1to35 + lessons36to54 + lessons55to73 + lessons74to92 + lessons93to111 + lessons112to130
