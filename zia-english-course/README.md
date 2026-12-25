@@ -1,10 +1,10 @@
 # Zia English Course
 
-Aplikasi Android belajar bahasa Inggris untuk pemula (A1 → B1), terinspirasi format kursus BBC Learning English. Seluruh materi ditulis sendiri (bukan salinan konten BBC).
+Aplikasi Android belajar bahasa Inggris untuk pemula (A1 → B2), terinspirasi format kursus BBC Learning English. Seluruh materi ditulis sendiri (bukan salinan konten BBC).
 
 ## Fitur
 
-### 25 Step kursus
+### 35 Step kursus
 | Step | Topik | Tata bahasa |
 |---|---|---|
 | 1 | Greetings & Introductions | Sapaan, *my name is* |
@@ -32,6 +32,16 @@ Aplikasi Android belajar bahasa Inggris untuk pemula (A1 → B1), terinspirasi f
 | 23 | Feelings & Opinions | *I think*, *I agree / disagree* |
 | 24 | Home & Neighbourhood | *there is / there are*, ruangan |
 | 25 | Invitations & Plans | *Would you like to…?*, menerima/menolak |
+| 26 | Conditionals 1 & 2 | *if + present / if + past*, *unless*, *wish* |
+| 27 | Third Conditional & Regrets | *if + had + V3*, *should have* |
+| 28 | Passive Voice | *is/was/has been + V3* |
+| 29 | Reported Speech | *said that…*, mundur satu tingkat waktu |
+| 30 | Relative Clauses | *who, which, that, whose, where* |
+| 31 | Phrasal Verbs at Work | *carry out, look into, follow up* |
+| 32 | Formal Emails | salam/penutup resmi, *I am writing to* |
+| 33 | Meetings & Minutes | agenda, kuorum, *motion*, notulen |
+| 34 | Presentations & Trends | *increase, peak, in conclusion* |
+| 35 | Opinions & Polite Disagreement | *I see your point, but…*, kompromi |
 
 Tiap step: **Vocabulary** (kartu + suara) → **Dialogue** (shadowing) → **Quiz** 5 soal. Lulus bila ≥ 3 benar; step berikutnya terbuka.
 
