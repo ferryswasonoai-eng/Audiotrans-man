@@ -160,7 +160,7 @@ Ngobrol dengan Mimi (guru sabar), Bruno (teman santai), atau Max (role-play pela
 3. Alamat Worker dipakai di `PROXY_URL` (`Talk.kt`). Tanpa secret, Worker membalas 503 dan app menampilkan "Server AI belum diaktifkan".
 
 ### Update dari dalam app
-Home menampilkan satu tombol **Perbarui** di bar atas hanya bila ada versi baru di Release `zia-latest`. App mengunduh APK dan membuka installer Android; progres belajar tetap karena APK selalu ditandatangani dengan kunci yang sama.
+Home menampilkan satu tombol **Perbarui** di bar atas hanya bila ada versi baru di Release `zia-latest`. App mengunduh APK dan membuka installer Android; progres belajar tetap selama APK ditandatangani dengan kunci yang sama (lihat syarat di bawah).
 - Pertama kali, Android meminta izin "pasang aplikasi dari sumber ini" untuk Zia.
 - **Syarat sekali jalan:** kunci penandatangan harus ada di GitHub Secrets (`ZIA_KEYSTORE_BASE64`, `ZIA_KEYSTORE_PASSWORD`). Jalankan `scripts/make-signing-key.sh` di komputer Anda. Kunci **tidak** disimpan di repo. Tanpa secret ini CI memakai kunci acak dan installer Android akan menolak update ("konflik dengan versi terpasang").
 - Instalasi dari versi lama (kunci berbeda) ke versi pertama yang memakai kunci tetap butuh **uninstall sekali**. Setelahnya cukup tekan Perbarui.
@@ -171,7 +171,7 @@ Seluruh teks memakai **Montserrat** (Google Fonts, SIL Open Font License, `licen
 **Transkrip ikut audio:** Radio dan Dialogue di tiap step menyorot baris yang sedang dibacakan dan menggulir otomatis mengikutinya; Stories dan Talk menggulir ke pesan terbaru.
 
 ## Teknologi
-Kotlin, Jetpack Compose (Material 3), Android TextToSpeech (aksen UK), RecognizerIntent, SharedPreferences, HttpURLConnection, Cloudflare Workers (proxy Gemini). minSdk 24.
+Kotlin, Jetpack Compose (Material 3), Android TextToSpeech (aksen UK), Kokoro lewat sherpa-onnx, SpeechRecognizer, SharedPreferences, HttpURLConnection, Cloudflare Workers (proxy Gemini). minSdk 24.
 
 ## Build
 - CI: GitHub Actions `Build Zia English Course APK` → artifact `ZiaEnglishCourse-debug`; di `main` juga dipublikasikan sebagai release **Zia English Course (latest)** (`ZiaEnglishCourse.apk` + `version.json`). `versionCode` = 100 + nomor run.
@@ -179,5 +179,5 @@ Kotlin, Jetpack Compose (Material 3), Android TextToSpeech (aksen UK), Recognize
 - Suara butuh mesin TTS di HP (Google Text-to-Speech) dengan data bahasa English (UK).
 
 ## Tambah materi
-- Step: tambahkan `Lesson` di `Data.kt`.
+- Step: tulis berkas ringkas lalu jalankan `scripts/add_lessons.py` (format di `.claude/skills/zia-add-lessons/SKILL.md`). Step baru hanya di akhir.
 - Cerita / radio: tambahkan `Story` / `RadioShow` di `Stories.kt`.

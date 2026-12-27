@@ -8,8 +8,8 @@ import org.junit.Test
 class LessonsTest {
     @Test
     fun lessonsAreCompleteAndInOrder() {
-        assertEquals((1..130).toList(), lessons.map { it.no })
-        assertEquals(130, lessons.map { it.title }.toSet().size)
+        assertEquals((1..lessons.size).toList(), lessons.map { it.no })
+        assertEquals(lessons.size, lessons.map { it.title }.toSet().size)
         for (l in lessons) {
             assertEquals("kosakata step ${l.no}", 8, l.vocab.size)
             assertEquals("soal step ${l.no}", 5, l.quiz.size)
