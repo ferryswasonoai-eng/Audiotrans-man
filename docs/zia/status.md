@@ -3,8 +3,8 @@
 Terakhir diperbarui: 27 Desember 2026.
 
 ## Kondisi
-- `main`: v1.1.47, 35 step, suara Kokoro, mic siaga.
-- Branch `claude/zia-preview-130-179824165022669`: 130 step, beranda terbuka di step aktif, dan dokumen proyek ini. Build sukses, belum di-merge.
+- `main`: 130 step, suara Kokoro, mic siaga, beranda terbuka di step aktif. Versi rilis terbaru: lihat `version.json` di rilis `zia-latest`.
+- Tidak ada pekerjaan Zia yang menunggu merge.
 
 ## Masalah terbuka
 1. **Kunci penandatangan belum valid.** Secret `ZIA_KEYSTORE_BASE64` hanya berisi 21 karakter, padahal harus base64 dari keystore (satu baris sangat panjang).
