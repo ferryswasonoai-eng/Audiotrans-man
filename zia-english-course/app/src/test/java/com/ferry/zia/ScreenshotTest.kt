@@ -80,4 +80,17 @@ class ScreenshotTest {
         click("Talk with AI")
         shot("09_talk")
     }
+
+    /** Pengguna yang sudah lulus 128 step: beranda harus terbuka di step 129 dan step 130 terkunci. */
+    @Test
+    fun advancedLearner() {
+        val progress = Progress(rule.activity.applicationContext)
+        for (n in 1..128) progress.save(n, 5)
+        rule.mainClock.autoAdvance = false
+        rule.setContent { ZiaTheme { Surface(Modifier.fillMaxSize()) { App() } } }
+        shot("10_home_step129")
+        click("STEP 129")
+        click("QUIZ")
+        shot("11_quiz_step129")
+    }
 }

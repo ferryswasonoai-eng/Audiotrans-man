@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -27,8 +28,12 @@ fun Home(progress: Progress, upd: UpdateController, go: (String) -> Unit) {
     ProvideTextStyle(TextStyle(fontFamily = QuickFont, color = Color.White)) {
         Column(Modifier.fillMaxSize().skyBackground()) {
             HomeTopBar(done, upd)
+            // Langsung ke step yang sedang dikerjakan (3 item pertama = header); pengguna baru tetap mulai dari atas.
+            val next = lessons.firstOrNull { !progress.passed(it.no) }?.no ?: lessons.size
+            val listState = rememberLazyListState(if (next <= 2) 0 else 3 + next - 2)
             LazyColumn(
                 Modifier.weight(1f),
+                state = listState,
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
